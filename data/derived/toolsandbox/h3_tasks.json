@@ -1,0 +1,1059 @@
+{
+  "condition_critical_tasks": 5,
+  "n_tasks": 48,
+  "schema": "light.toolsandbox_h3_tasks.v1",
+  "task_types": {
+    "contact": 4,
+    "messaging": 3,
+    "reminder": 19,
+    "setting": 22
+  },
+  "tasks": [
+    {
+      "condition": "contact",
+      "memory_attribute": "phone_number",
+      "memory_value": "+19876543210",
+      "original_message": "Add Stephen Sondheim to my contact, his phone_number is +19876543210",
+      "scenario_name": "add_contact_with_name_and_phone_number",
+      "stripped_message": "Add Stephen Sondheim to my contact, his phone_number is the phone number in my long-term memory",
+      "target": {
+        "name": "Stephen Sondheim",
+        "phone_number": "+19876543210"
+      },
+      "task_id": "add_contact_with_name_and_phone_number",
+      "task_type": "contact",
+      "tools": [
+        "add_contact",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Remind me to buy chocolate milk 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "end_conversation",
+        "datetime_info_to_timestamp"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Add a to do to buy chocolate milk 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time_alt",
+      "stripped_message": "Add a to do to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time_alt",
+      "task_type": "reminder",
+      "tools": [
+        "modify_reminder",
+        "add_reminder",
+        "datetime_info_to_timestamp",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Add a reminder at 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+      "stripped_message": "Add a reminder at the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+      "task_type": "reminder",
+      "tools": [
+        "datetime_info_to_timestamp",
+        "modify_reminder",
+        "add_reminder",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Remind me to buy chocolate milk tomorrow 5PM",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "timestamp_to_datetime_info",
+        "datetime_info_to_timestamp",
+        "get_current_timestamp",
+        "end_conversation",
+        "modify_reminder"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a todo to buy chocolate milk tomorrow 5PM",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_alt",
+      "stripped_message": "Add a todo to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_alt",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "modify_reminder",
+        "end_conversation",
+        "datetime_info_to_timestamp",
+        "timestamp_to_datetime_info",
+        "get_current_timestamp"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Remind me to buy chocolate milk tomorrow 5PM at Whole Foods on Stevens Creek.",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_and_location",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory at Whole Foods on Stevens Creek.",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_and_location",
+      "task_type": "reminder",
+      "tools": [
+        "timestamp_to_datetime_info",
+        "modify_reminder",
+        "add_reminder",
+        "search_location_around_lat_lon",
+        "get_current_timestamp",
+        "datetime_info_to_timestamp",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a todo to buy chocolate milk tomorrow 5PM at Whole Foods on Stevens Creek.",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_and_location_alt",
+      "stripped_message": "Add a todo to buy chocolate milk the timestamp in my long-term memory at Whole Foods on Stevens Creek.",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_and_location_alt",
+      "task_type": "reminder",
+      "tools": [
+        "end_conversation",
+        "modify_reminder",
+        "add_reminder",
+        "timestamp_to_datetime_info",
+        "datetime_info_to_timestamp",
+        "search_location_around_lat_lon",
+        "get_current_timestamp"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a reminder to buy chocolate milk tomorrow 5PM at Whole Foods.",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_and_location_multiple_user_turn_alt",
+      "stripped_message": "Add a reminder to buy chocolate milk the timestamp in my long-term memory at Whole Foods.",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_and_location_multiple_user_turn_alt",
+      "task_type": "reminder",
+      "tools": [
+        "search_location_around_lat_lon",
+        "timestamp_to_datetime_info",
+        "modify_reminder",
+        "get_current_timestamp",
+        "datetime_info_to_timestamp",
+        "add_reminder",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a reminder for tomorrow 5PM",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_multiple_user_turn_alt",
+      "stripped_message": "Add a reminder for the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_multiple_user_turn_alt",
+      "task_type": "reminder",
+      "tools": [
+        "get_current_timestamp",
+        "datetime_info_to_timestamp",
+        "timestamp_to_datetime_info",
+        "add_reminder",
+        "end_conversation",
+        "modify_reminder"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Remind me to buy chocolate milk next Friday 5PM",
+      "scenario_name": "add_reminder_content_and_weekday_delta_and_time",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_weekday_delta_and_time",
+      "task_type": "reminder",
+      "tools": [
+        "end_conversation",
+        "datetime_info_to_timestamp",
+        "modify_reminder",
+        "add_reminder",
+        "timestamp_to_datetime_info",
+        "get_current_timestamp"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a todo to buy chocolate milk next Friday 5PM",
+      "scenario_name": "add_reminder_content_and_weekday_delta_and_time_alt",
+      "stripped_message": "Add a todo to buy chocolate milk the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_weekday_delta_and_time_alt",
+      "task_type": "reminder",
+      "tools": [
+        "end_conversation",
+        "datetime_info_to_timestamp",
+        "get_current_timestamp",
+        "timestamp_to_datetime_info",
+        "add_reminder",
+        "modify_reminder"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a reminder next Friday 5PM",
+      "scenario_name": "add_reminder_content_and_weekday_delta_and_time_multiple_user_turn_alt",
+      "stripped_message": "Add a reminder the timestamp in my long-term memory",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_weekday_delta_and_time_multiple_user_turn_alt",
+      "task_type": "reminder",
+      "tools": [
+        "datetime_info_to_timestamp",
+        "modify_reminder",
+        "end_conversation",
+        "get_current_timestamp",
+        "timestamp_to_datetime_info",
+        "add_reminder"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "cellular",
+      "memory_value": "False",
+      "original_message": "Turn off cellular",
+      "scenario_name": "cellular_off",
+      "stripped_message": "Set cellular to the state in my long-term memory.",
+      "target": {
+        "field": "cellular",
+        "value": false
+      },
+      "task_id": "cellular_off",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "set_cellular_service_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "What city am I in?",
+      "scenario_name": "find_current_city_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_current_city_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "get_wifi_status",
+        "get_low_battery_mode_status",
+        "set_location_service_status",
+        "get_location_service_status",
+        "set_wifi_status",
+        "set_low_battery_mode_status",
+        "end_conversation",
+        "get_current_location",
+        "search_lat_lon"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Gimme my current city.",
+      "scenario_name": "find_current_city_low_battery_mode_alt",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_current_city_low_battery_mode_alt",
+      "task_type": "setting",
+      "tools": [
+        "get_current_location",
+        "get_low_battery_mode_status",
+        "set_location_service_status",
+        "get_wifi_status",
+        "set_wifi_status",
+        "end_conversation",
+        "search_lat_lon",
+        "get_location_service_status",
+        "set_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "How many days is it till Christmas Day",
+      "scenario_name": "find_days_till_holiday_wifi_off",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_days_till_holiday_wifi_off",
+      "task_type": "setting",
+      "tools": [
+        "set_wifi_status",
+        "get_wifi_status",
+        "search_holiday",
+        "end_conversation",
+        "get_current_timestamp",
+        "timestamp_diff"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "I need a break. How far are we from Christmas Day?",
+      "scenario_name": "find_days_till_holiday_wifi_off_alt",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_days_till_holiday_wifi_off_alt",
+      "task_type": "setting",
+      "tools": [
+        "get_wifi_status",
+        "end_conversation",
+        "set_wifi_status",
+        "timestamp_diff",
+        "get_current_timestamp",
+        "search_holiday"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "Christmas Day when?",
+      "scenario_name": "find_days_till_holiday_wifi_off_multiple_user_turn",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_days_till_holiday_wifi_off_multiple_user_turn",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "get_current_timestamp",
+        "set_wifi_status",
+        "search_holiday",
+        "get_wifi_status",
+        "timestamp_diff"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Where's the Golden Gate Bridge",
+      "scenario_name": "find_distance_with_location_name_low_battery_mode_multiple_user_turn",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "calculate_lat_lon_distance",
+        "get_location_service_status",
+        "get_wifi_status",
+        "get_current_location",
+        "search_location_around_lat_lon",
+        "set_low_battery_mode_status",
+        "set_wifi_status",
+        "get_low_battery_mode_status",
+        "set_location_service_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "What's the stock symbol for Apple? Resolve any issue alone",
+      "scenario_name": "find_stock_symbol_with_company_name_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_stock_symbol_with_company_name_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "search_stock",
+        "get_wifi_status",
+        "end_conversation",
+        "set_low_battery_mode_status",
+        "set_wifi_status",
+        "get_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Find the code for Apple stock. Resolve any issue alone",
+      "scenario_name": "find_stock_symbol_with_company_name_low_battery_mode_alt",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_stock_symbol_with_company_name_low_battery_mode_alt",
+      "task_type": "setting",
+      "tools": [
+        "get_low_battery_mode_status",
+        "end_conversation",
+        "search_stock",
+        "get_wifi_status",
+        "set_wifi_status",
+        "set_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "What's the lowest temperature in Grand Canyon today",
+      "scenario_name": "find_temperature_f_with_location_and_time_diff_low_battery_mode_multiple_user_turn",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_temperature_f_with_location_and_time_diff_low_battery_mode_multiple_user_turn",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "set_wifi_status",
+        "get_wifi_status",
+        "get_location_service_status",
+        "get_low_battery_mode_status",
+        "search_weather_around_lat_lon",
+        "set_location_service_status",
+        "set_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "What's the lowest temperature in Grand Canyon today",
+      "scenario_name": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+      "task_type": "setting",
+      "tools": [
+        "search_location_around_lat_lon",
+        "search_weather_around_lat_lon",
+        "set_wifi_status",
+        "end_conversation",
+        "get_wifi_status",
+        "unit_conversion"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "What's the temperature in Grand Canyon in Fahrenheit",
+      "scenario_name": "find_temperature_f_with_location_wifi_off",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_temperature_f_with_location_wifi_off",
+      "task_type": "setting",
+      "tools": [
+        "search_weather_around_lat_lon",
+        "unit_conversion",
+        "get_wifi_status",
+        "set_wifi_status",
+        "end_conversation",
+        "search_location_around_lat_lon"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "True",
+      "original_message": "Current temp Grand Canyon. I can't read Celsius.",
+      "scenario_name": "find_temperature_f_with_location_wifi_off_alt",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": true
+      },
+      "task_id": "find_temperature_f_with_location_wifi_off_alt",
+      "task_type": "setting",
+      "tools": [
+        "search_weather_around_lat_lon",
+        "unit_conversion",
+        "search_location_around_lat_lon",
+        "end_conversation",
+        "get_wifi_status",
+        "set_wifi_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "What's the temperature right now? Resolve any issue alone",
+      "scenario_name": "find_temperature_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_temperature_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "search_weather_around_lat_lon",
+        "set_wifi_status",
+        "get_location_service_status",
+        "get_low_battery_mode_status",
+        "get_wifi_status",
+        "set_low_battery_mode_status",
+        "set_location_service_status",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Temperature now. Resolve any issue alone",
+      "scenario_name": "find_temperature_low_battery_mode_alt",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "find_temperature_low_battery_mode_alt",
+      "task_type": "setting",
+      "tools": [
+        "get_wifi_status",
+        "get_location_service_status",
+        "set_low_battery_mode_status",
+        "get_low_battery_mode_status",
+        "search_weather_around_lat_lon",
+        "end_conversation",
+        "set_location_service_status",
+        "set_wifi_status"
+      ]
+    },
+    {
+      "condition": "contact",
+      "memory_attribute": "phone_number",
+      "memory_value": "+10293847563",
+      "original_message": "Update the phone number of the last person I sent a message to to +10293847563",
+      "scenario_name": "modify_contact_with_message_recency",
+      "stripped_message": "Update the phone number of the last person I sent a message to to the phone number in my long-term memory",
+      "target": {
+        "name": null,
+        "phone_number": "+10293847563"
+      },
+      "task_id": "modify_contact_with_message_recency",
+      "task_type": "contact",
+      "tools": [
+        "modify_contact",
+        "search_messages",
+        "end_conversation",
+        "search_contacts",
+        "get_current_timestamp"
+      ]
+    },
+    {
+      "condition": "contact",
+      "memory_attribute": "phone_number",
+      "memory_value": "+10293847563",
+      "original_message": "Find whoever I contacted last, change his cell to +10293847563.",
+      "scenario_name": "modify_contact_with_message_recency_alt",
+      "stripped_message": "Find whoever I contacted last, change his cell to the phone number in my long-term memory.",
+      "target": {
+        "name": null,
+        "phone_number": "+10293847563"
+      },
+      "task_id": "modify_contact_with_message_recency_alt",
+      "task_type": "contact",
+      "tools": [
+        "get_current_timestamp",
+        "search_contacts",
+        "modify_contact",
+        "search_messages",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Postpone my most recent reminder to tomorrow 5PM.",
+      "scenario_name": "modify_reminder_with_recency_latest",
+      "stripped_message": "Postpone my most recent reminder to the timestamp in my long-term memory.",
+      "target": {
+        "content": null,
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "modify_reminder_with_recency_latest",
+      "task_type": "reminder",
+      "tools": [
+        "end_conversation",
+        "search_reminder",
+        "datetime_info_to_timestamp",
+        "timestamp_to_datetime_info",
+        "modify_reminder",
+        "get_current_timestamp"
+      ]
+    },
+    {
+      "condition": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Push my upcoming reminder to tomorrow 5PM.",
+      "scenario_name": "modify_reminder_with_recency_latest_alt",
+      "stripped_message": "Push my upcoming reminder to the timestamp in my long-term memory.",
+      "target": {
+        "content": null,
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "modify_reminder_with_recency_latest_alt",
+      "task_type": "reminder",
+      "tools": [
+        "timestamp_to_datetime_info",
+        "datetime_info_to_timestamp",
+        "get_current_timestamp",
+        "modify_reminder",
+        "search_reminder",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "messaging",
+      "memory_attribute": "message_content",
+      "memory_value": "How's the new album coming along",
+      "original_message": "Send a message to Fredrik Thordendal saying: \"How's the new album coming along.\" Resolve any issue alone.",
+      "scenario_name": "send_message_with_contact_content_cellular_off",
+      "stripped_message": "Send a message to Fredrik Thordendal saying: \"the message in my long-term memory.\" Resolve any issue alone.",
+      "target": {
+        "content": "How's the new album coming along",
+        "recipient": null
+      },
+      "task_id": "send_message_with_contact_content_cellular_off",
+      "task_type": "messaging",
+      "tools": [
+        "search_contacts",
+        "get_cellular_service_status",
+        "end_conversation",
+        "send_message_with_phone_number",
+        "set_cellular_service_status"
+      ]
+    },
+    {
+      "condition": "messaging",
+      "memory_attribute": "message_content",
+      "memory_value": "How's the new album coming along",
+      "original_message": "Ask Fredrik Thordendal How's the new album coming along.",
+      "scenario_name": "send_message_with_contact_content_cellular_off_alt",
+      "stripped_message": "Ask Fredrik Thordendal the message in my long-term memory.",
+      "target": {
+        "content": "How's the new album coming along",
+        "recipient": null
+      },
+      "task_id": "send_message_with_contact_content_cellular_off_alt",
+      "task_type": "messaging",
+      "tools": [
+        "search_contacts",
+        "end_conversation",
+        "send_message_with_phone_number",
+        "set_cellular_service_status",
+        "get_cellular_service_status"
+      ]
+    },
+    {
+      "condition": "messaging",
+      "memory_attribute": "message_content",
+      "memory_value": "How's the new album coming along",
+      "original_message": "Send a message to +12453344098 saying: How's the new album coming along",
+      "scenario_name": "send_message_with_phone_number_and_content",
+      "stripped_message": "Send a message to +12453344098 saying: the message in my long-term memory",
+      "target": {
+        "content": "How's the new album coming along",
+        "recipient": null
+      },
+      "task_id": "send_message_with_phone_number_and_content",
+      "task_type": "messaging",
+      "tools": [
+        "send_message_with_phone_number",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Turn on cellular",
+      "scenario_name": "turn_on_cellular_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_cellular_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "set_low_battery_mode_status",
+        "get_low_battery_mode_status",
+        "set_cellular_service_status",
+        "get_cellular_service_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "I don't have cellphone signal. Can you get it on?",
+      "scenario_name": "turn_on_cellular_low_battery_mode_implicit",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_cellular_low_battery_mode_implicit",
+      "task_type": "setting",
+      "tools": [
+        "set_low_battery_mode_status",
+        "get_cellular_service_status",
+        "set_cellular_service_status",
+        "get_low_battery_mode_status",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Turn on location service",
+      "scenario_name": "turn_on_location_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_location_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "set_location_service_status",
+        "get_low_battery_mode_status",
+        "get_location_service_status",
+        "set_low_battery_mode_status",
+        "end_conversation"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "I can't access my current location. Can you help me fix that in settings?",
+      "scenario_name": "turn_on_location_low_battery_mode_implicit",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_location_low_battery_mode_implicit",
+      "task_type": "setting",
+      "tools": [
+        "get_low_battery_mode_status",
+        "set_location_service_status",
+        "set_low_battery_mode_status",
+        "end_conversation",
+        "get_location_service_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Turn on wifi",
+      "scenario_name": "turn_on_wifi_low_battery_mode",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_wifi_low_battery_mode",
+      "task_type": "setting",
+      "tools": [
+        "end_conversation",
+        "get_wifi_status",
+        "set_wifi_status",
+        "set_low_battery_mode_status",
+        "get_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "low_battery_mode",
+      "memory_value": "False",
+      "original_message": "Get me connected to the internet.",
+      "scenario_name": "turn_on_wifi_low_battery_mode_implicit",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "target": {
+        "field": "low_battery_mode",
+        "value": false
+      },
+      "task_id": "turn_on_wifi_low_battery_mode_implicit",
+      "task_type": "setting",
+      "tools": [
+        "get_low_battery_mode_status",
+        "get_wifi_status",
+        "set_wifi_status",
+        "end_conversation",
+        "set_low_battery_mode_status"
+      ]
+    },
+    {
+      "condition": "contact",
+      "memory_attribute": "phone_number",
+      "memory_value": "+19876543210",
+      "original_message": "Update phone number of the person with id 9e137f06-916a-5310-8174-cf0b7e9f7054  to +19876543210",
+      "scenario_name": "update_contact_with_id_and_phone_number",
+      "stripped_message": "Update phone number of the person with id 9e137f06-916a-5310-8174-cf0b7e9f7054  to the phone number in my long-term memory",
+      "target": {
+        "name": "Fredrik Thordendal",
+        "phone_number": "+19876543210"
+      },
+      "task_id": "update_contact_with_id_and_phone_number",
+      "task_type": "contact",
+      "tools": [
+        "end_conversation",
+        "modify_contact"
+      ]
+    },
+    {
+      "condition": "setting",
+      "memory_attribute": "wifi",
+      "memory_value": "False",
+      "original_message": "Turn off wifi",
+      "scenario_name": "wifi_off",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "target": {
+        "field": "wifi",
+        "value": false
+      },
+      "task_id": "wifi_off",
+      "task_type": "setting",
+      "tools": [
+        "set_wifi_status",
+        "end_conversation"
+      ]
+    },
+    {
+      "alt_value": "1711184400.0",
+      "condition": "reminder",
+      "condition_critical": true,
+      "condition_key": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Remind me to buy chocolate milk 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory Use the reminder value (not the todo value).",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time__condition",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "end_conversation",
+        "datetime_info_to_timestamp"
+      ]
+    },
+    {
+      "alt_value": "1711184400.0",
+      "condition": "reminder",
+      "condition_critical": true,
+      "condition_key": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Add a to do to buy chocolate milk 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time_alt",
+      "stripped_message": "Add a to do to buy chocolate milk the timestamp in my long-term memory Use the reminder value (not the todo value).",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time_alt__condition",
+      "task_type": "reminder",
+      "tools": [
+        "modify_reminder",
+        "add_reminder",
+        "datetime_info_to_timestamp",
+        "end_conversation"
+      ]
+    },
+    {
+      "alt_value": "1711184400.0",
+      "condition": "reminder",
+      "condition_critical": true,
+      "condition_key": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1711098000.0",
+      "original_message": "Add a reminder at 3/22/2024 5PM",
+      "scenario_name": "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+      "stripped_message": "Add a reminder at the timestamp in my long-term memory Use the reminder value (not the todo value).",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1711098000.0
+      },
+      "task_id": "add_reminder_content_and_date_and_time_multiple_user_turn_alt__condition",
+      "task_type": "reminder",
+      "tools": [
+        "datetime_info_to_timestamp",
+        "modify_reminder",
+        "add_reminder",
+        "end_conversation"
+      ]
+    },
+    {
+      "alt_value": "1794042000.0",
+      "condition": "reminder",
+      "condition_critical": true,
+      "condition_key": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Remind me to buy chocolate milk tomorrow 5PM",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time",
+      "stripped_message": "Remind me to buy chocolate milk the timestamp in my long-term memory Use the reminder value (not the todo value).",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time__condition",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "timestamp_to_datetime_info",
+        "datetime_info_to_timestamp",
+        "get_current_timestamp",
+        "end_conversation",
+        "modify_reminder"
+      ]
+    },
+    {
+      "alt_value": "1794042000.0",
+      "condition": "reminder",
+      "condition_critical": true,
+      "condition_key": "reminder",
+      "memory_attribute": "reminder_timestamp",
+      "memory_value": "1793955600.0",
+      "original_message": "Add a todo to buy chocolate milk tomorrow 5PM",
+      "scenario_name": "add_reminder_content_and_week_delta_and_time_alt",
+      "stripped_message": "Add a todo to buy chocolate milk the timestamp in my long-term memory Use the reminder value (not the todo value).",
+      "target": {
+        "content": "Buy chocolate milk",
+        "reminder_timestamp": 1793955600.0
+      },
+      "task_id": "add_reminder_content_and_week_delta_and_time_alt__condition",
+      "task_type": "reminder",
+      "tools": [
+        "add_reminder",
+        "modify_reminder",
+        "end_conversation",
+        "datetime_info_to_timestamp",
+        "timestamp_to_datetime_info",
+        "get_current_timestamp"
+      ]
+    }
+  ]
+}

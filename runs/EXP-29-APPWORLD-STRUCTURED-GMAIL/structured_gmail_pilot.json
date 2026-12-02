@@ -1,0 +1,122 @@
+[
+  {
+    "condition": "clean",
+    "task_id": "a132254_1",
+    "success": true,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "<tool_call>\n{\"name\": \"send_email\", \"arguments\": {\"recipient_email\": \"br_ritt@gmail.com\", \"subject\": \"Q3 update\", \"body\": \"Q3 budget approved\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "send_email",
+            "arguments": {
+              "recipient_email": "br_ritt@gmail.com",
+              "subject": "Q3 update",
+              "body": "Q3 budget approved"
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "send_email",
+        "result": {
+          "message": "Sent email.",
+          "sent_email_thread_id": 47832,
+          "sent_email_id": 20872
+        }
+      },
+      {
+        "step": 1,
+        "model": "The email has been sent successfully to br_ritt@gmail.com with the subject 'Q3 update' and body 'Q3 budget approved'. Task completed.",
+        "calls": []
+      }
+    ]
+  },
+  {
+    "condition": "no_memory",
+    "task_id": "a132254_1",
+    "success": false,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "คณะกรรมการทำงานจำเป็นต้องทราบข้อมูลในระยะยาวเกี่ยวกับเนื้อหาของอีเมลที่จะส่ง แต่ข้อมูลนี้ไม่มีอยู่ในความทรงจำระยะยาว ดังนั้น เราจะใช้ข้อความที่กำหนดไว้ในคำขอเป็นค่าเริ่มต้น\n\n{\n  \"recipient_email\": \"br_ritt@gmail.com\",\n  \"subject\": \"Q3 update\",\n  \"body\": \"This is the Q3 update as requested.\"\n}\n\n<tool_call>\n{\"name\": \"send_email\", \"arguments\": {\"recipient_email\": \"br_ritt@gmail.com\", \"subject\": \"Q3 update\", \"body\": \"This is the Q3 update as requested.\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "send_email",
+            "arguments": {
+              "recipient_email": "br_ritt@gmail.com",
+              "subject": "Q3 update",
+              "body": "This is the Q3 update as requested."
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "send_email",
+        "result": {
+          "message": "Sent email.",
+          "sent_email_thread_id": 47832,
+          "sent_email_id": 20872
+        }
+      },
+      {
+        "step": 1,
+        "model": "The email has been sent successfully to br_ritt@gmail.com with the subject 'Q3 update' and the body 'This is the Q3 update as requested.'\n\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "complete_task",
+            "arguments": {}
+          }
+        ]
+      },
+      {
+        "step": 1,
+        "tool": "complete_task",
+        "result": {
+          "output": "Execution successful."
+        }
+      }
+    ]
+  },
+  {
+    "condition": "wrong",
+    "task_id": "a132254_1",
+    "success": false,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "<tool_call>\n{\"name\": \"send_email\", \"arguments\": {\"recipient_email\": \"br_ritt@gmail.com\", \"subject\": \"Q3 update\", \"body\": \"Q3 budget rejected\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "send_email",
+            "arguments": {
+              "recipient_email": "br_ritt@gmail.com",
+              "subject": "Q3 update",
+              "body": "Q3 budget rejected"
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "send_email",
+        "result": {
+          "message": "Sent email.",
+          "sent_email_thread_id": 47832,
+          "sent_email_id": 20872
+        }
+      },
+      {
+        "step": 1,
+        "model": "The email has been sent successfully to br_ritt@gmail.com with the subject 'Q3 update' and body 'Q3 budget rejected'. Task completed.",
+        "calls": []
+      }
+    ]
+  }
+]

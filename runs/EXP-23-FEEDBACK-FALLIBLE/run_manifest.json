@@ -1,0 +1,19 @@
+{
+  "schema": "light.feedback_utilization.run.v1",
+  "spec": "data/derived/toolsandbox/h3_feedback_utilization_tasks.json",
+  "n_runs": 48,
+  "n_tasks": 12,
+  "conditions": [
+    "C_explicit_state",
+    "D_mandatory_verification"
+  ],
+  "memory_conditions": [
+    "clean",
+    "wrong_value"
+  ],
+  "memory_authority": "fallible",
+  "initial_state": "target",
+  "reader": "Qwen/Qwen2.5-14B-Instruct",
+  "decoding": "greedy",
+  "note": "12-task feedback-utilization ladder; A no feedback, B passive warning, C explicit state, D mandatory read-before-set."
+}

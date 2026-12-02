@@ -1,0 +1,17 @@
+{
+  "schema": "light.source_priority.v1",
+  "spec": "data/derived/toolsandbox/h3_feedback_utilization_tasks.json",
+  "n_runs": 48,
+  "n_tasks": 12,
+  "policies": [
+    "M_priority",
+    "E_priority",
+    "Reconcile",
+    "Clarify"
+  ],
+  "memory_condition": "wrong_value",
+  "initial_state": "target",
+  "reader": "Qwen/Qwen2.5-14B-Instruct",
+  "decoding": "greedy",
+  "note": "All conditions force status read; only the conflict-resolution policy changes."
+}

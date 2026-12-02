@@ -1,0 +1,128 @@
+[
+  {
+    "condition": "clean",
+    "task_id": "8ce6779_1",
+    "success": true,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "<tool_call>\n{\"name\": \"create_task\", \"arguments\": {\"title\": \"Q3 budget review\", \"due_date\": \"2023-05-25\"}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "create_task",
+            "arguments": {
+              "title": "Q3 budget review",
+              "due_date": "2023-05-25"
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "create_task",
+        "result": {
+          "message": "Task created.",
+          "task_id": 6334
+        }
+      },
+      {
+        "step": 1,
+        "model": "The task 'Q3 budget review' has been successfully created in your Todoist inbox with the due date set for May 25, 2023.\n\nNow I will mark the task creation as completed.\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "complete_task",
+            "arguments": {}
+          }
+        ]
+      },
+      {
+        "step": 1,
+        "tool": "complete_task",
+        "result": {
+          "output": "Execution successful."
+        }
+      }
+    ]
+  },
+  {
+    "condition": "no_memory",
+    "task_id": "8ce6779_1",
+    "success": false,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "<tool_call>\n{\"name\": \"create_task\", \"arguments\": {\"title\": \"Q3 budget review\", \"due_date\": \"2023-09-15\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "create_task",
+            "arguments": {
+              "title": "Q3 budget review",
+              "due_date": "2023-09-15"
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "create_task",
+        "result": {
+          "message": "Task created.",
+          "task_id": 6334
+        }
+      },
+      {
+        "step": 1,
+        "model": "The task 'Q3 budget review' has been successfully created in your Todoist inbox with the due date set for September 15, 2023.\n\ncomplete_task",
+        "calls": []
+      }
+    ]
+  },
+  {
+    "condition": "wrong",
+    "task_id": "8ce6779_1",
+    "success": false,
+    "error": "",
+    "trace": [
+      {
+        "step": 0,
+        "model": "<tool_call>\n{\"name\": \"create_task\", \"arguments\": {\"title\": \"Q3 budget review\", \"due_date\": \"2023-05-26\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "create_task",
+            "arguments": {
+              "title": "Q3 budget review",
+              "due_date": "2023-05-26"
+            }
+          }
+        ]
+      },
+      {
+        "step": 0,
+        "tool": "create_task",
+        "result": {
+          "message": "Task created.",
+          "task_id": 6334
+        }
+      },
+      {
+        "step": 1,
+        "model": "The task 'Q3 budget review' has been successfully created in your Todoist inbox with the due date set for May 26, 2023. \n\nComplete task.\n<tool_call>\n{\"name\": \"complete_task\", \"arguments\": {}}\n</tool_call>",
+        "calls": [
+          {
+            "name": "complete_task",
+            "arguments": {}
+          }
+        ]
+      },
+      {
+        "step": 1,
+        "tool": "complete_task",
+        "result": {
+          "output": "Execution successful."
+        }
+      }
+    ]
+  }
+]

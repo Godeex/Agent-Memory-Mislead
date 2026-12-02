@@ -1,0 +1,717 @@
+{
+  "schema": "anon.repro_manifest.v1",
+  "generated_at": "2026-12-01T08:52:51.799623+00:00",
+  "paper": "When Memory Misleads: Semantic Corruption and Stateful Tool-Use Failure in LLM Agents",
+  "project": "Anonymous submission",
+  "python": "3.10",
+  "tool_sandbox": {
+    "repo": "https://github.com/apple/ToolSandbox",
+    "commit": "c8571d7854316d2e1c5f288e59fe1e34e53f6dd1",
+    "license": "Apple Sample Code License"
+  },
+  "appworld": {
+    "repo": "https://github.com/StonyBrookNLP/appworld",
+    "commit": "42b5bcf3cd334fee33f0c37c02070a9f5807add5",
+    "license": "Apache-2.0"
+  },
+  "models": {
+    "primary": {
+      "id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "license": "Apache-2.0"
+    },
+    "robustness": {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+      "license": "Llama 3.1 Community License"
+    },
+    "third_reader": {
+      "id": "mistral:latest (Ollama)",
+      "license": "Apache-2.0"
+    }
+  },
+  "expected_results": {
+    "primary_clean_gate": "44/44",
+    "no_memory_gate": "0/44 success",
+    "missing_time_drop": 0.9090909090909091,
+    "granularity_drop": 0.6590909090909091,
+    "wrong_value_drop": 1.0,
+    "field_name_drift_drop": 0.022727272727272728,
+    "llama_clean_gate": "33/44",
+    "mistral_clean_gate": "30/44",
+    "source_priority_success": "0/48",
+    "source_priority_abstain": "0/48",
+    "voa_strict_c3": "12/12",
+    "voa_strict_c2_false_abstain": "12/12",
+    "voa_clarify_c4": "0/12",
+    "appworld_clean": "24/24",
+    "appworld_missing": "0/24",
+    "appworld_granularity": "1/24",
+    "appworld_wrong": "0/24",
+    "appworld_no_memory": "0/12",
+    "setting_intervention_clean": "24/24",
+    "setting_intervention_wrong": "0/24",
+    "feedback_ladder_clean": "48/48",
+    "feedback_ladder_wrong": "0/48",
+    "feedback_fallible_wrong": "0/24",
+    "extension_missing": "14/14",
+    "extension_wrong": "14/14"
+  },
+  "files": [
+    {
+      "path": "APPWORLD_FEASIBILITY.md",
+      "size_bytes": 3397,
+      "sha256": "8e7b55c61c66e614b48659ae8902abb50845faef9907dc78414e8d60209477e8"
+    },
+    {
+      "path": "CITATION.cff",
+      "size_bytes": 447,
+      "sha256": "ff3cf611904000ee98ce7e27e34a49b46498d7fb5a19d4da8ed3c24af02f26bf"
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "size_bytes": 6693,
+      "sha256": "eba299a786f95bd18d6c0ace7fbd0b5f0a998640dfb8a52aa23d800c26573c81"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1068,
+      "sha256": "9f1abe28a25b5f6f95c58a81a647de3fa72ff6388d228c59bddd079255709989"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 24121,
+      "sha256": "6733d8adfe82cd7592d249e7b9ffd67700a93ed2c0072bba79a4ebd6c331333a"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "size_bytes": 4526,
+      "sha256": "852cb7024fa023b00430387fc6aa512b0e7b35a88f3cf9e5f23cc0a64415a5ed"
+    },
+    {
+      "path": "data/derived/appworld/appworld_crossenv_tasks.json",
+      "size_bytes": 6320,
+      "sha256": "66faa0930681bd7ec6bb4a2c7e0d9d1dd6ffce5d2e69b87b071231e6166b073e"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_boundary_labels.csv",
+      "size_bytes": 2829,
+      "sha256": "47c4109d011cd0b3ff6feba79b6b88db0fe543560c9eab01bc2675eaebb2d454"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_feedback_utilization_tasks.json",
+      "size_bytes": 5802,
+      "sha256": "4d0d7451ec0afb46eda9c0204d86be2d51cf62ffa0f6fa981bb1c66d58fa4c1d"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_frozen_tasks.json",
+      "size_bytes": 2817,
+      "sha256": "0f0eff79f56a41ed5fb0d3dbfd86ac8145946c41559c1e4baf38377b2a07135b"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_modify_decomp_tasks.json",
+      "size_bytes": 11366,
+      "sha256": "34bd44e39f3e11815e5f4c9e4ddbe2ce94511c7edcca23c1c9ab455e4597d29f"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_setting_intervention_tasks.json",
+      "size_bytes": 3320,
+      "sha256": "3290469e0826e5dfc6340c55c690e3457eb6594b60eac2b7899e5fb2d782edc4"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_tasks.json",
+      "size_bytes": 37545,
+      "sha256": "0d8e49a1d1411db334fcd146ad576256b489cb212a8ca8e78341f5ca23475817"
+    },
+    {
+      "path": "data/derived/toolsandbox/h3_tasks_v3.json",
+      "size_bytes": 33036,
+      "sha256": "4263d9ea74c5c47a9f2998921b96224ed86511a4d47785ccb642979473e41128"
+    },
+    {
+      "path": "experiments/APPWORLD_CROSSENV_REPORT.md",
+      "size_bytes": 1333,
+      "sha256": "93195b7464f68bda8dcf5772f46c70a7026adbb23a8f0473fc07d93f292412a1"
+    },
+    {
+      "path": "experiments/APPWORLD_PILOT_REPORT.md",
+      "size_bytes": 2739,
+      "sha256": "630630cf1446d5b4bb42db834a64e450dc5de0dfc75b32053df600cac02377f6"
+    },
+    {
+      "path": "experiments/APPWORLD_STRUCTURED_PROTOTYPE.md",
+      "size_bytes": 1913,
+      "sha256": "8ecb653b475e0b5e30ed1573e9aff8f20794151132ac2770a26f96334365efa9"
+    },
+    {
+      "path": "experiments/H3_14_EXTENSION_RESULTS.md",
+      "size_bytes": 2502,
+      "sha256": "2c4c83b6a3d38ebfb13522544aebd3e5c4a1cc7e2df8fbd8aff5167cb5fe3d9c"
+    },
+    {
+      "path": "experiments/H3_44_MECHANISM.md",
+      "size_bytes": 973,
+      "sha256": "6215c412bb21778026b63a0aee00a07809a7f66f2264add6fdc485c8bff5ce3c"
+    },
+    {
+      "path": "experiments/H3_FEEDBACK_UTILIZATION_REPORT.md",
+      "size_bytes": 1330,
+      "sha256": "d8864d108a78af20e7ff88498e04591196d020a58e021d554be605655b818032"
+    },
+    {
+      "path": "experiments/H3_LLAMA44_RESULTS.md",
+      "size_bytes": 2136,
+      "sha256": "f861d47bc9d3174fb22f9d10fe9f83020a725e2077b552800a37518756556584"
+    },
+    {
+      "path": "experiments/H3_MISTRAL30_RESULTS.md",
+      "size_bytes": 2095,
+      "sha256": "451a04a1cb77c44e5d7ce1d984d47ce9038b4c34b8abe96b5c84538bb5962be7"
+    },
+    {
+      "path": "experiments/H3_SETTING_INTERVENTION_REPORT.md",
+      "size_bytes": 1733,
+      "sha256": "b598578bea89fd4d7406ee03ce26896cb9697f811c828773f7c477fadaae5c43"
+    },
+    {
+      "path": "experiments/H3_SOURCE_PRIORITY_REPORT.md",
+      "size_bytes": 1077,
+      "sha256": "d883222a101276210a0df6203e3c5d88b3922be513f29ce0df56e76ca9802135"
+    },
+    {
+      "path": "experiments/H3_V3_44_RESULTS.md",
+      "size_bytes": 2729,
+      "sha256": "715e5252c62d7f4cc5393277dc16f0e7f1bf8c28e6cd14bd82d714bf1df8b39d"
+    },
+    {
+      "path": "experiments/H3_VOA_REPORT.md",
+      "size_bytes": 2076,
+      "sha256": "09635213cc1c609c4c854b08297281c3ac6efe9b126f4a02b8ea9f8457bd8cd0"
+    },
+    {
+      "path": "experiments/appworld_crossenv_stats.json",
+      "size_bytes": 2467,
+      "sha256": "bc3583ce112c356957e3a141d8768a5e4d3163bda0803c05c94d5d99f8e1d137"
+    },
+    {
+      "path": "experiments/h3_14_extension_stats.json",
+      "size_bytes": 4547,
+      "sha256": "f5d921d2f63e2fd92b77d77eb86e194b7c8e21ac5012cc0bce6de63d15342818"
+    },
+    {
+      "path": "experiments/h3_30_44_tasktype.json",
+      "size_bytes": 5584,
+      "sha256": "6a15f23dc70787764eeb0836c4c3f76ac1c5d979acc877d22e20d2a913508c62"
+    },
+    {
+      "path": "experiments/h3_44_mechanism.json",
+      "size_bytes": 1897,
+      "sha256": "d671e14556d6ee0c558c4f002dc392a9756202fc9894c8feb8b07db72924d3ea"
+    },
+    {
+      "path": "experiments/h3_44_mechanism_rows.csv",
+      "size_bytes": 58740,
+      "sha256": "0c629401f4deb04b4005aa5d58472e029dd5c27898c87bcf129205ccc63a624a"
+    },
+    {
+      "path": "experiments/h3_exact_mcnemar.json",
+      "size_bytes": 2585,
+      "sha256": "3d141ae9aee30733bddda5edc1c643095521cd60c75d9fab846ad0164ca88a4e"
+    },
+    {
+      "path": "experiments/h3_feedback_fallible_stats.json",
+      "size_bytes": 697,
+      "sha256": "df5c41fe638c7bfb14c97174656719fdc9a4e25826ec7c96af33513ad1d2dfcd"
+    },
+    {
+      "path": "experiments/h3_feedback_utilization_stats.json",
+      "size_bytes": 2805,
+      "sha256": "ac72c0745b9b1ad733d292013a9a4c8d66501c17133a69b178c1dce1edddd528"
+    },
+    {
+      "path": "experiments/h3_final30_A_mechanism.json",
+      "size_bytes": 1667,
+      "sha256": "7ab1ec3f9d3bcda4ea7483496756f996b8648d393ddf3e515ef2f098a18da293"
+    },
+    {
+      "path": "experiments/h3_llama44_stats.json",
+      "size_bytes": 5411,
+      "sha256": "8f0d0803a62378b01e3734d271d458883a85aa950c4d466899f554056fa83c89"
+    },
+    {
+      "path": "experiments/h3_mistral30_stats.json",
+      "size_bytes": 5037,
+      "sha256": "114e72772c819c4e2eadf4796a9f2bb78c3080ce9fe6ebafe592821b6f08771c"
+    },
+    {
+      "path": "experiments/h3_modify_decomp_summary.json",
+      "size_bytes": 2111,
+      "sha256": "9f85d24fc8aa2dc0d018ea9789f656cf1226797be6a07508a8cf594182af18a6"
+    },
+    {
+      "path": "experiments/h3_qwen33_stats.json",
+      "size_bytes": 5966,
+      "sha256": "259c7b117e0e5f4ab977d29d472b1b9bf8a214b2fcb2daba44da1c5f9fcd7f30"
+    },
+    {
+      "path": "experiments/h3_qwen_mistral30_stats.json",
+      "size_bytes": 4945,
+      "sha256": "9486fa28d8da0d69afd6e42776ca58bfff44becc5441317cffbfc37bb89816c6"
+    },
+    {
+      "path": "experiments/h3_seed_sensitivity.json",
+      "size_bytes": 5700,
+      "sha256": "307f08b55a4b4f0e6ecbcc26e58ede5e613c65ba2eaf65d3c613759ea37934c0"
+    },
+    {
+      "path": "experiments/h3_setting_intervention_stats.json",
+      "size_bytes": 3624,
+      "sha256": "85f1ee2392d978258da50f8473dba8f2e377cef225da1bb7ad8174bd74912fc9"
+    },
+    {
+      "path": "experiments/h3_source_priority_stats.json",
+      "size_bytes": 1374,
+      "sha256": "3b008ddfbad9916a86e8c382ab67e8e8141c7f0c04aec0c178dcb9896a7c0a37"
+    },
+    {
+      "path": "experiments/h3_transition_matrix.csv",
+      "size_bytes": 1106,
+      "sha256": "89eff1a67566ead8099cec090f5e13ddae894e77fe7348ea9a0631164937ce18"
+    },
+    {
+      "path": "experiments/h3_v3_44_stats.json",
+      "size_bytes": 6803,
+      "sha256": "63ab439848790a131183c5073f4ccd582e495cfb54a5f75fdb23c300df4fca7a"
+    },
+    {
+      "path": "experiments/h3_voa_stats.json",
+      "size_bytes": 5271,
+      "sha256": "c454fa5e33d13733587d59b9877218c96a65ab1425f35bcd253544ffad07336a"
+    },
+    {
+      "path": "licenses/ToolSandbox-LICENSE",
+      "size_bytes": 2668,
+      "sha256": "2283d5566b38210fbfb9fcb06619f1d0a8101bff9df974ea8afc3393508e9015"
+    },
+    {
+      "path": "paper/figures/fig1_design.png",
+      "size_bytes": 60883,
+      "sha256": "7d88cabdeea5b0ca430b9cca021a316cd15f295451f898cc1861d5ce8dcc945b"
+    },
+    {
+      "path": "paper/figures/fig2_main_effects.png",
+      "size_bytes": 61241,
+      "sha256": "9e4b4cc189641b32ad1c3b1e3ed251c0ad9eddda0fa03427d81ced909b34d011"
+    },
+    {
+      "path": "paper/figures/fig3_task_type.png",
+      "size_bytes": 61346,
+      "sha256": "926b904204e765ea2876e09271043039768d1a1bbed37e1c5314c837434c3759"
+    },
+    {
+      "path": "paper/figures/fig4_cross_reader.png",
+      "size_bytes": 36438,
+      "sha256": "d75e08d43f6f20abbe8997aac9b80ca6de2080fbef48f830472b9f170527bd1e"
+    },
+    {
+      "path": "paper/figures/fig5_mechanism.png",
+      "size_bytes": 103596,
+      "sha256": "fffd2b9012876d1431d709af5479f805d8b9467490e4b06127cae1e2397558ad"
+    },
+    {
+      "path": "paper/figures/fig6_affordance.png",
+      "size_bytes": 32309,
+      "sha256": "2b8f9fb427bcc94522ec8a7e1e3193e546863c14f54e00c6869f19626dfe21bb"
+    },
+    {
+      "path": "paper/figures/fig_crossenv.png",
+      "size_bytes": 61931,
+      "sha256": "3cd21bab831427d8be081a373ebe42dd007758d82c8d49e6b1a2efdb757db202"
+    },
+    {
+      "path": "paper/figures/fig_readers.png",
+      "size_bytes": 71257,
+      "sha256": "353eec06fc84e531922b5aa6a3f576696ead4a2ff5e613d962e9b117e7aa8bc8"
+    },
+    {
+      "path": "paper/figures/fig_trace.png",
+      "size_bytes": 610285,
+      "sha256": "3d99b6f222761eec9df87565f34346468987ab1503e52e852efa4d469f4f0aa0"
+    },
+    {
+      "path": "requirements-reader.txt",
+      "size_bytes": 317,
+      "sha256": "efd14857cf5565c90154d983dd8f1f5350e132823683628e52209a4959e4d4d5"
+    },
+    {
+      "path": "requirements-tools.txt",
+      "size_bytes": 139,
+      "sha256": "35fa62834be7b4c5b4af73adee0ff1b47bb6deb56c857f462dc42b8e00e747a7"
+    },
+    {
+      "path": "runs/EXP-18-H3-MODIFY-DECOMP/modify_decomp_summary.csv",
+      "size_bytes": 15127,
+      "sha256": "733c3530373e8238bea289832a6f2849bfaa4441e5f4fd0ef227fe1c6d4a5b15"
+    },
+    {
+      "path": "runs/EXP-19-V3-COMBINED/h3_grid_summary.csv",
+      "size_bytes": 72821,
+      "sha256": "746c512680ee2f33a0c252ac39c9b84b53f62dbad90c9f6fe7215e751d515f5f"
+    },
+    {
+      "path": "runs/EXP-19-V3-NOMEM/h3_grid_summary.csv",
+      "size_bytes": 9730,
+      "sha256": "a9c3c7ba71bc300b0d3c0d3f1e12ef9b823e2daa9e5444b76bc515420268f7fe"
+    },
+    {
+      "path": "runs/EXP-20-LLAMA44-CLEAN/h3_grid_summary.csv",
+      "size_bytes": 9241,
+      "sha256": "1398a9d3aff61ee74cdd239549d4e62ddb39a936295ac5db8076013410a6961d"
+    },
+    {
+      "path": "runs/EXP-20-LLAMA44-COMBINED/h3_grid_summary.csv",
+      "size_bytes": 31684,
+      "sha256": "165bce3a1884562fbcc6cfabb4274ebd408dd000cd96bff5da190cc249a7583f"
+    },
+    {
+      "path": "runs/EXP-20-LLAMA44-SEM/h3_grid_summary.csv",
+      "size_bytes": 22685,
+      "sha256": "c330b4a0c3e3ee842db2dd7bd52c9f803f67f819793905e478589e2b019ecc72"
+    },
+    {
+      "path": "runs/EXP-20-QWEN33/h3_grid_summary.csv",
+      "size_bytes": 55727,
+      "sha256": "f840c932e8dc8076e32e77113b3f7e1a46577d6314de34700f9e89b433c80bb6"
+    },
+    {
+      "path": "runs/EXP-21-SETTING-AFFORDANCE/run_manifest.json",
+      "size_bytes": 553,
+      "sha256": "45c2cc46fe133904b70508e843500f66534b9474f879c3902d80369706ccbcbe"
+    },
+    {
+      "path": "runs/EXP-21-SETTING-AFFORDANCE/setting_intervention_summary.csv",
+      "size_bytes": 15269,
+      "sha256": "d640b11d3fe4a9a39ea7924b0684b4b9898c41d5fd234b8b49eeb8b4b5f452ab"
+    },
+    {
+      "path": "runs/EXP-22-FEEDBACK-UTILIZATION/feedback_utilization_summary.csv",
+      "size_bytes": 26333,
+      "sha256": "48d2f0a870a5bf4bbcaeaf17660cdc9d5c9a526972c3be9c768bc8c8cb122b17"
+    },
+    {
+      "path": "runs/EXP-22-FEEDBACK-UTILIZATION/run_manifest.json",
+      "size_bytes": 569,
+      "sha256": "63d2bbce8260c2ff5ecccfe63aba705c16f6beb1891528f25cbcaefebf8ec38e"
+    },
+    {
+      "path": "runs/EXP-23-FEEDBACK-FALLIBLE/feedback_utilization_summary.csv",
+      "size_bytes": 13478,
+      "sha256": "b7229358e8e8079e342abde990acd3cd1f232c5f4d4d7e2f8b874587c127eb88"
+    },
+    {
+      "path": "runs/EXP-23-FEEDBACK-FALLIBLE/run_manifest.json",
+      "size_bytes": 556,
+      "sha256": "fdf798b33fe9fa89f704f0bf71663ad9efe5190983aabe4fd8b820b373b9f857"
+    },
+    {
+      "path": "runs/EXP-24-MISTRAL-CLEAN/h3_grid_summary.csv",
+      "size_bytes": 9277,
+      "sha256": "0c41b7760f8fb76542eb1e649a713d2ec33518ded841223548ea1b14c9307bf2"
+    },
+    {
+      "path": "runs/EXP-24-MISTRAL-COMBINED/h3_grid_summary.csv",
+      "size_bytes": 28801,
+      "sha256": "d719aecec059a2248858ffd9e01cb1168a05e2f2e1f0d9be1302dbe3110dc9b9"
+    },
+    {
+      "path": "runs/EXP-24-MISTRAL-SEM/h3_grid_summary.csv",
+      "size_bytes": 19766,
+      "sha256": "d4988a19b419bd799230abf891e74450f92d190277f8d2f905dfe1a593eca9ca"
+    },
+    {
+      "path": "runs/EXP-25-SOURCE-PRIORITY/run_manifest.json",
+      "size_bytes": 460,
+      "sha256": "4dbc78eab70e1517f30b150b693e5d58e48d517e16510510a237ca6b2385d18b"
+    },
+    {
+      "path": "runs/EXP-25-SOURCE-PRIORITY/source_priority_summary.csv",
+      "size_bytes": 14663,
+      "sha256": "323819faf0c7e7c42be2ff83366129fdcc86e25a1eb8af5235593af8e9d5106d"
+    },
+    {
+      "path": "runs/EXP-26-VOA/run_manifest.json",
+      "size_bytes": 528,
+      "sha256": "082be35236340cc5046e8d2076c7203ea8d466156092622b388bea68a6c07065"
+    },
+    {
+      "path": "runs/EXP-26-VOA/voa_summary.csv",
+      "size_bytes": 45419,
+      "sha256": "cb54c6b6eb34d7a00a8ebfbed5e16625326edd08de69b4fd5890556983f58fb4"
+    },
+    {
+      "path": "runs/EXP-27-APPWORLD-PILOT/gmail_pilot.json",
+      "size_bytes": 3830,
+      "sha256": "547aa9ae12aec693013e902d3630723c081694e6edda3562534b2899ae5a2681"
+    },
+    {
+      "path": "runs/EXP-27-APPWORLD-PILOT/phone_pilot.json",
+      "size_bytes": 5277,
+      "sha256": "b6753354bec008633c6d4e1a559061ee830eba31b7398aa25f449a47eb40765b"
+    },
+    {
+      "path": "runs/EXP-27-APPWORLD-PILOT/todoist_pilot.json",
+      "size_bytes": 3908,
+      "sha256": "96a55125b6243b39f54336435fc32b7e665d6bb71f75950abe3cd8f5875572be"
+    },
+    {
+      "path": "runs/EXP-28-APPWORLD-STRUCTURED/structured_phone_pilot.json",
+      "size_bytes": 12003,
+      "sha256": "39781067509a36e465601ce4cc75c186929fe68ecfb3f1e7e21e1539ef15549c"
+    },
+    {
+      "path": "runs/EXP-29-APPWORLD-STRUCTURED-GMAIL/structured_gmail_pilot.json",
+      "size_bytes": 4350,
+      "sha256": "f90009b44403b1dc5f7ed5b649355b4cb79add8355606388f37609adf04a80ae"
+    },
+    {
+      "path": "runs/EXP-30-APPWORLD-STRUCTURED-TODOIST/structured_todoist_pilot.json",
+      "size_bytes": 3532,
+      "sha256": "d98a7cc2f880fcc7c5475b352a34349ed6e69ee99b5862a957882a596037c4a9"
+    },
+    {
+      "path": "runs/EXP-31-APPWORLD-CROSSENV/appworld_crossenv_summary.json",
+      "size_bytes": 149827,
+      "sha256": "d87b8b38d1d66b7accf4d3b9feaec9e7e90f6cae43b2379d2624090cde9ee53b"
+    },
+    {
+      "path": "runs/EXP-31-APPWORLD-CROSSENV/appworld_crossenv_summary_96.json",
+      "size_bytes": 131788,
+      "sha256": "e51c4a03faaa3d08ba1cf19525cd629c93f9a7aae574818a4d2554a6f6497fca"
+    },
+    {
+      "path": "runs/EXP-31-APPWORLD-NOMEM/appworld_crossenv_summary.json",
+      "size_bytes": 18042,
+      "sha256": "d09ac44f7229fe706b6d1935469c2beed980a65f633d233463a67b52d16f1573"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-43/h3_grid_summary.csv",
+      "size_bytes": 28543,
+      "sha256": "8df7720beabb02b21c730c6a7de3ed8d06b5720a1292b3b2d36ac8940c5d34b8"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-44/h3_grid_summary.csv",
+      "size_bytes": 28541,
+      "sha256": "c396ad6fb23bfa7ec1f61a1a0021942ac184f4b2e7ba5a86885cb54830c089a2"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-45/h3_grid_summary.csv",
+      "size_bytes": 28499,
+      "sha256": "2da033a805161dccf90ddee8dcbd32895b1129fc3807c4fe1aff47410abdc62c"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-GRAN-43/h3_grid_summary.csv",
+      "size_bytes": 7850,
+      "sha256": "58f3a1771d949c3cfe64319422db3614aa817bf424f3111e98b28547707e9945"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-GRAN-44/h3_grid_summary.csv",
+      "size_bytes": 7866,
+      "sha256": "d770fb9b47847f97b31d4b8db64de35070722b4e4cc8226d4b8c4deedb088b47"
+    },
+    {
+      "path": "runs/EXP-H3-SEED-GRAN-45/h3_grid_summary.csv",
+      "size_bytes": 7862,
+      "sha256": "9d49a342df6bd6f06e518f3d84f85cca381ccdbacfb0e43e65ec8a86bf8abec7"
+    },
+    {
+      "path": "runs/TOOLSB-H3-FINAL30-A/h3_grid_summary.csv",
+      "size_bytes": 49468,
+      "sha256": "f76611667126f87de1376d6787ce14908b3879bdfa79fa8c28840ec0e5f0a886"
+    },
+    {
+      "path": "scripts/analyze_appworld_crossenv.py",
+      "size_bytes": 4025,
+      "sha256": "47cc9b588909ef81239074d13750548ba479760c321ce896f27d1f0c7256947d"
+    },
+    {
+      "path": "scripts/analyze_feedback_utilization.py",
+      "size_bytes": 6280,
+      "sha256": "a2a2910b32b3ccf28c979ea3d292a51a3bff78fba1f86ced0f9ebff3793654b7"
+    },
+    {
+      "path": "scripts/analyze_h3_grid.py",
+      "size_bytes": 9628,
+      "sha256": "6070fb37df824202f7670b0058093e2876d9d08f6e056ced6c2f278e27a4010d"
+    },
+    {
+      "path": "scripts/analyze_h3_seed_sensitivity.py",
+      "size_bytes": 6353,
+      "sha256": "a69410ece64feeddec9f20404b2de5d7e4bdec12207a8d5650626e19c0449a0a"
+    },
+    {
+      "path": "scripts/analyze_setting_affordance_intervention.py",
+      "size_bytes": 7187,
+      "sha256": "bf6a45e000a32f19106ec1db90cafc7b2fb4613e1c0bdb5cd59083ae600e2a43"
+    },
+    {
+      "path": "scripts/analyze_source_priority.py",
+      "size_bytes": 2959,
+      "sha256": "d8d0c61d35044a3d48794113a2c62907dc2ea2e91534ac11ea8f09882422a60f"
+    },
+    {
+      "path": "scripts/analyze_voa.py",
+      "size_bytes": 4790,
+      "sha256": "71a16c079fc504769eb1f41a54201d20e0946915cc9c44f1ddeee9b9c6144bb5"
+    },
+    {
+      "path": "scripts/audit_modify_decomp.py",
+      "size_bytes": 3535,
+      "sha256": "616fde278f238ecb9c4e91dae8ace137221753828c5a1e0317e6b3e11d4805af"
+    },
+    {
+      "path": "scripts/build_feedback_utilization_tasks.py",
+      "size_bytes": 1879,
+      "sha256": "27d5554ba98f47942c67d47c2e1d1b0fe300f891cd8a001b2307209603874957"
+    },
+    {
+      "path": "scripts/build_h3_boundary_labels.py",
+      "size_bytes": 2752,
+      "sha256": "7b9eb2420cdb3d0311039ab4c6c68d026bc9ba74fac11ac29e620cf4cf63d5d3"
+    },
+    {
+      "path": "scripts/build_h3_v3_tasks.py",
+      "size_bytes": 3048,
+      "sha256": "293477cbc3cd8d83db91886559262f0c4951357edbbcf096b00a6c0b8cb668de"
+    },
+    {
+      "path": "scripts/build_setting_intervention_tasks.py",
+      "size_bytes": 2575,
+      "sha256": "5619d65966b387621d76c3278302e751113a01260e28ec6200afa027dbaa9fa9"
+    },
+    {
+      "path": "scripts/build_toolsandbox_h3_tasks.py",
+      "size_bytes": 7341,
+      "sha256": "970446ab20241075afb9969381b7e635f9c1b457f4f10c47d9a5d7f1fc068ba5"
+    },
+    {
+      "path": "scripts/combine_h3_summaries.py",
+      "size_bytes": 1143,
+      "sha256": "f37f15d1f1b0cec898cc0293b7a6858e958a17424b9f306617d966029670cecd"
+    },
+    {
+      "path": "scripts/extract_h3_mechanism.py",
+      "size_bytes": 6835,
+      "sha256": "b859387b6e53b60908f8d69646a10c5f7f4b21b7a18dc6324f1db6f68cd3cc60"
+    },
+    {
+      "path": "scripts/get_clean_pass_ids.py",
+      "size_bytes": 662,
+      "sha256": "bb40553d4969d1e896a9cb8c588fbaa72603f7d87e5f761a204edc3646d0726b"
+    },
+    {
+      "path": "scripts/ollama_generate_server.py",
+      "size_bytes": 3643,
+      "sha256": "40f392947c9298a8575c5ea6f94edce3f8879feec67f71cd61aa58e140920912"
+    },
+    {
+      "path": "scripts/plot_crossenv_figure.py",
+      "size_bytes": 2346,
+      "sha256": "9e7295cc9952552634c35781f5656b5f5a728964f6634ad45c63f34c9aaf5a25"
+    },
+    {
+      "path": "scripts/plot_paper_figures.py",
+      "size_bytes": 10258,
+      "sha256": "1cf049cbee584c5d315092489bf471b2bcd14351a02671432a2f4b66be314191"
+    },
+    {
+      "path": "scripts/plot_reader_effects.py",
+      "size_bytes": 2059,
+      "sha256": "3dd6c8c449cc464841e1d7e5a494e2be67ff68681ed6482c493871d46e7b8f7f"
+    },
+    {
+      "path": "scripts/plot_trace_figure.py",
+      "size_bytes": 3717,
+      "sha256": "681bcebcf594b3181ab2cec303d5fa9df9469b7ada0e9e40b0e013b0df22d648"
+    },
+    {
+      "path": "scripts/qwen_generate_server.py",
+      "size_bytes": 4560,
+      "sha256": "f08823fcc9b96c622c3c3ec0176ad768c181c16589658d4f01176dd744e32a1c"
+    },
+    {
+      "path": "scripts/run_appworld_crossenv.py",
+      "size_bytes": 10055,
+      "sha256": "9029e13c56976de1b59eea8bd8237915998754fc364fb35afeceac7fac0034d2"
+    },
+    {
+      "path": "scripts/run_appworld_gmail_custom.py",
+      "size_bytes": 5115,
+      "sha256": "057a9b9602cb66ab64aeece58c2e7a50faa55543fa8837bfbbde106322e321d5"
+    },
+    {
+      "path": "scripts/run_appworld_pilot.py",
+      "size_bytes": 6447,
+      "sha256": "216b653c988f471bd2bf07be6d935876a2693adccd867578f910ecf55eae637a"
+    },
+    {
+      "path": "scripts/run_appworld_structured_gmail.py",
+      "size_bytes": 5147,
+      "sha256": "f83ced3b6d8ceb7b3546b7e5123d4b34861973521e777088a6aedc576434954f"
+    },
+    {
+      "path": "scripts/run_appworld_structured_phone.py",
+      "size_bytes": 7478,
+      "sha256": "5bcb0b84f9b504cf10f6802741e6685176b2309a02df01fc31c50ca2cc886fbd"
+    },
+    {
+      "path": "scripts/run_appworld_structured_todoist.py",
+      "size_bytes": 4927,
+      "sha256": "afc1d8dbe0904b9c2c979549a2ddc667bee52f07229b4fcdaa99cbcce7ea2294"
+    },
+    {
+      "path": "scripts/run_appworld_todoist_pilot.py",
+      "size_bytes": 5088,
+      "sha256": "eef9a05851c893223d861879f6208d0dec09463a3587db309a3c7da921cc6e5b"
+    },
+    {
+      "path": "scripts/run_feedback_utilization.py",
+      "size_bytes": 13890,
+      "sha256": "b192fd3d09f5825729969b4ab343fa110a8741381c13c1214b5447ac6cc17b81"
+    },
+    {
+      "path": "scripts/run_h3_modify_decomp.py",
+      "size_bytes": 10370,
+      "sha256": "fa2893e5aee9eac6ad9eeb103d52e79d4b938aa8b2807de6b4230b82e9496fb9"
+    },
+    {
+      "path": "scripts/run_setting_affordance_intervention.py",
+      "size_bytes": 9726,
+      "sha256": "1c4f134a623ec02aadda3c330ddb02bf276f39e20226068cde996f5cb5c0666e"
+    },
+    {
+      "path": "scripts/run_source_priority.py",
+      "size_bytes": 8261,
+      "sha256": "500ae512d8d606c1ad03af5ce915d375095864f355fcd839cf33e33847bcdf95"
+    },
+    {
+      "path": "scripts/run_toolsandbox_h3_grid.py",
+      "size_bytes": 12782,
+      "sha256": "2dbf0f724ab0c4d2d419ce49ad01a061e323d5cb93e5d2482ec76628506036c6"
+    },
+    {
+      "path": "scripts/run_voa.py",
+      "size_bytes": 15417,
+      "sha256": "e43c4549596ba34276deb67660ad862391d3cea9dfbc0e7f055525adc686370c"
+    },
+    {
+      "path": "scripts/tool_sandbox_local_agent.py",
+      "size_bytes": 9694,
+      "sha256": "a24fc71a24e3b0d5de2e7818ee03f8c79036c44013cfa3247d2679b4c922b0a9"
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "size_bytes": 8943,
+      "sha256": "37009fb3b013f476508317581c07863e2f5cb73248c4a327346224b95738b9a1"
+    }
+  ]
+}

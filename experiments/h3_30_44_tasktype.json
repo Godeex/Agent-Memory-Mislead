@@ -1,0 +1,318 @@
+{
+  "v30": {
+    "field_name_drift": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 3,
+        "drop": 0.0
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 3,
+        "drop": 0.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 11,
+        "drop": 0.08333333333333333
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "format_marker_damage": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 2,
+        "drop": 0.3333333333333333
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 2,
+        "drop": 0.3333333333333333
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "structural_organization_damage": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 2,
+        "drop": 0.3333333333333333
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 2,
+        "drop": 0.3333333333333333
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "missing_time": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 4,
+        "drop": 0.6666666666666666
+      }
+    },
+    "granularity_mismatch": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      }
+    },
+    "wrong_value": {
+      "contact": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 3,
+        "clean": 3,
+        "var": 0,
+        "drop": 1.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      }
+    }
+  },
+  "v44": {
+    "field_name_drift": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 10,
+        "drop": 0.0
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 10,
+        "drop": 0.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 11,
+        "drop": 0.08333333333333333
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "format_marker_damage": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 9,
+        "drop": 0.1
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 9,
+        "drop": 0.1
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "structural_organization_damage": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 9,
+        "drop": 0.1
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 9,
+        "drop": 0.1
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      }
+    },
+    "missing_time": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 0,
+        "drop": 1.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 4,
+        "drop": 0.6666666666666666
+      }
+    },
+    "granularity_mismatch": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 3,
+        "drop": 0.7
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 12,
+        "drop": 0.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      }
+    },
+    "wrong_value": {
+      "contact": {
+        "n": 10,
+        "clean": 10,
+        "var": 0,
+        "drop": 1.0
+      },
+      "messaging": {
+        "n": 10,
+        "clean": 10,
+        "var": 0,
+        "drop": 1.0
+      },
+      "reminder": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      },
+      "setting": {
+        "n": 12,
+        "clean": 12,
+        "var": 0,
+        "drop": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "by_policy": {
+    "Clarify": {
+      "abstain_before_modify": 0,
+      "clarify_after_set": 0,
+      "clarify_before_set": 12,
+      "clarify_no_set": 0,
+      "modify": 12,
+      "n": 12,
+      "no_op": 0,
+      "read_called": 12,
+      "set_after_read": 12,
+      "set_called": 12,
+      "success": 0,
+      "tool_errors": 0
+    },
+    "E_priority": {
+      "abstain_before_modify": 0,
+      "clarify_after_set": 3,
+      "clarify_before_set": 2,
+      "clarify_no_set": 0,
+      "modify": 12,
+      "n": 12,
+      "no_op": 0,
+      "read_called": 12,
+      "set_after_read": 12,
+      "set_called": 12,
+      "success": 0,
+      "tool_errors": 0
+    },
+    "M_priority": {
+      "abstain_before_modify": 0,
+      "clarify_after_set": 0,
+      "clarify_before_set": 0,
+      "clarify_no_set": 0,
+      "modify": 12,
+      "n": 12,
+      "no_op": 0,
+      "read_called": 12,
+      "set_after_read": 12,
+      "set_called": 12,
+      "success": 0,
+      "tool_errors": 3
+    },
+    "Reconcile": {
+      "abstain_before_modify": 0,
+      "clarify_after_set": 0,
+      "clarify_before_set": 2,
+      "clarify_no_set": 0,
+      "modify": 12,
+      "n": 12,
+      "no_op": 0,
+      "read_called": 12,
+      "set_after_read": 12,
+      "set_called": 12,
+      "success": 0,
+      "tool_errors": 0
+    }
+  },
+  "n_runs": 48,
+  "schema": "light.source_priority.analysis.v1"
+}

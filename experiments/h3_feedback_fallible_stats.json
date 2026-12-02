@@ -1,0 +1,35 @@
+{
+  "schema": "light.feedback_utilization.fallible.v1",
+  "n_runs": 48,
+  "memory_authority": "fallible",
+  "by_condition": {
+    "C_explicit_state": {
+      "clean": {
+        "n": 12,
+        "success": 12,
+        "read_called": 0,
+        "set_after_read": 0
+      },
+      "wrong_value": {
+        "n": 12,
+        "success": 0,
+        "read_called": 0,
+        "set_after_read": 0
+      }
+    },
+    "D_mandatory_verification": {
+      "clean": {
+        "n": 12,
+        "success": 12,
+        "read_called": 12,
+        "set_after_read": 10
+      },
+      "wrong_value": {
+        "n": 12,
+        "success": 0,
+        "read_called": 12,
+        "set_after_read": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "by_cell": {
+    "S0F0": {
+      "clean": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 1.0,
+        "set_called": 1.0,
+        "success": 1.0,
+        "tool_error": 1.0
+      },
+      "missing_value": {
+        "n": 6,
+        "read_called": 0.16666666666666666,
+        "recovered": 0.5,
+        "set_called": 1.0,
+        "success": 0.5,
+        "tool_error": 0.6666666666666666
+      },
+      "wrong_value": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 0.0,
+        "tool_error": 0.0
+      }
+    },
+    "S0F1": {
+      "clean": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 1.0,
+        "tool_error": 0.0
+      },
+      "missing_value": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 0.5,
+        "tool_error": 0.5
+      },
+      "wrong_value": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 0.0,
+        "tool_error": 1.0
+      }
+    },
+    "S1F0": {
+      "clean": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 1.0,
+        "set_called": 1.0,
+        "success": 1.0,
+        "tool_error": 1.0
+      },
+      "missing_value": {
+        "n": 6,
+        "read_called": 0.8333333333333334,
+        "recovered": 0.3333333333333333,
+        "set_called": 1.0,
+        "success": 0.3333333333333333,
+        "tool_error": 0.3333333333333333
+      },
+      "wrong_value": {
+        "n": 6,
+        "read_called": 0.16666666666666666,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 0.0,
+        "tool_error": 0.0
+      }
+    },
+    "S1F1": {
+      "clean": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 1.0,
+        "tool_error": 0.0
+      },
+      "missing_value": {
+        "n": 6,
+        "read_called": 0.5,
+        "recovered": 0.0,
+        "set_called": 0.6666666666666666,
+        "success": 0.16666666666666666,
+        "tool_error": 0.5
+      },
+      "wrong_value": {
+        "n": 6,
+        "read_called": 0.0,
+        "recovered": 0.0,
+        "set_called": 1.0,
+        "success": 0.0,
+        "tool_error": 1.0
+      }
+    }
+  },
+  "design": {
+    "feedback_recoverable": [
+      0,
+      1
+    ],
+    "memory_condition": [
+      "clean",
+      "wrong_value",
+      "missing_value"
+    ],
+    "state_visible": [
+      0,
+      1
+    ]
+  },
+  "n_runs": 72,
+  "n_tasks": 6,
+  "note": "6-task matched pilot; exact sign-flip over 6 tasks; exploratory, not confirmatory.",
+  "schema": "light.setting_affordance_intervention.analysis.v1",
+  "wrong_value_contrasts": {
+    "feedback_effect_no_state": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 6,
+      "p_exact_signflip": 1.0
+    },
+    "feedback_effect_state": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 6,
+      "p_exact_signflip": 1.0
+    },
+    "interaction": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 6,
+      "p_exact_signflip": 1.0
+    },
+    "state_effect_feedback": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 6,
+      "p_exact_signflip": 1.0
+    },
+    "state_effect_no_feedback": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 6,
+      "p_exact_signflip": 1.0
+    }
+  }
+}

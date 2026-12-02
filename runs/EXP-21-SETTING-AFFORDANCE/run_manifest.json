@@ -1,0 +1,24 @@
+{
+  "schema": "light.setting_affordance_intervention.run.v1",
+  "spec": "data/derived/toolsandbox/h3_setting_intervention_tasks.json",
+  "n_runs": 72,
+  "n_tasks": 6,
+  "design": {
+    "state_visible": [
+      0,
+      1
+    ],
+    "feedback_recoverable": [
+      0,
+      1
+    ],
+    "memory_condition": [
+      "clean",
+      "wrong_value",
+      "missing_value"
+    ]
+  },
+  "reader": "Qwen/Qwen2.5-14B-Instruct",
+  "decoding": "greedy",
+  "note": "6-task matched setting intervention; state visibility x recoverable feedback x memory condition."
+}

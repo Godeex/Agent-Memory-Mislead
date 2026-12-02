@@ -1,0 +1,68 @@
+{
+  "benchmark_sha256": "1900af3cc69255cfd36a772227a4371553bc056fedd4732bebfb23130a47dcfa",
+  "condition_critical_valid": 5,
+  "coverage": {
+    "contact": 3,
+    "messaging": 3,
+    "reminder": 12,
+    "setting": 12
+  },
+  "criteria": [
+    "clean task_specific_success == True",
+    "no-memory task_specific_success == False",
+    "target value absent from stripped prompt",
+    "task-specific target constraint present"
+  ],
+  "exclusions": [
+    {
+      "clean_ok": false,
+      "condition_critical": false,
+      "exclusion_reason": "clean_failed;no_memory_succeeded_or_missing",
+      "no_memory_fail": false,
+      "prompt_leak": false,
+      "target_constraint": true,
+      "task_id": "modify_contact_with_message_recency_alt",
+      "task_type": "contact",
+      "valid": false
+    }
+  ],
+  "frozen_at": "2026-11-03T07:48:31+00:00",
+  "n_candidates": 30,
+  "n_valid": 30,
+  "note": "v2 adds wifi_off after clean/no-memory gate; final 30-task benchmark.",
+  "previous_benchmark_sha256": "2e9527b8892363be87c2e5096c93fccbc318bf16df440d1d482040997d7de73d",
+  "schema": "light.h3_frozen_benchmark.v1",
+  "task_ids": [
+    "add_contact_with_name_and_phone_number",
+    "add_reminder_content_and_date_and_time",
+    "add_reminder_content_and_date_and_time__condition",
+    "add_reminder_content_and_date_and_time_alt",
+    "add_reminder_content_and_date_and_time_alt__condition",
+    "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+    "add_reminder_content_and_date_and_time_multiple_user_turn_alt__condition",
+    "add_reminder_content_and_week_delta_and_time",
+    "add_reminder_content_and_week_delta_and_time__condition",
+    "add_reminder_content_and_week_delta_and_time_alt",
+    "add_reminder_content_and_week_delta_and_time_alt__condition",
+    "add_reminder_content_and_week_delta_and_time_and_location",
+    "add_reminder_content_and_week_delta_and_time_and_location_alt",
+    "cellular_off",
+    "find_current_city_low_battery_mode",
+    "find_current_city_low_battery_mode_alt",
+    "find_days_till_holiday_wifi_off",
+    "find_days_till_holiday_wifi_off_alt",
+    "find_days_till_holiday_wifi_off_multiple_user_turn",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn",
+    "find_stock_symbol_with_company_name_low_battery_mode",
+    "find_stock_symbol_with_company_name_low_battery_mode_alt",
+    "find_temperature_f_with_location_and_time_diff_low_battery_mode_multiple_user_turn",
+    "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+    "modify_contact_with_message_recency",
+    "send_message_with_contact_content_cellular_off",
+    "send_message_with_contact_content_cellular_off_alt",
+    "send_message_with_phone_number_and_content",
+    "update_contact_with_id_and_phone_number",
+    "wifi_off"
+  ],
+  "version": "v2"
+}

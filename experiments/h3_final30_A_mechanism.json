@@ -1,0 +1,53 @@
+{
+  "aggregate": {
+    "clean": {
+      "correct_fact_in_output_rate": 0.9333333333333333,
+      "fact_utilization_correct_rate": 1.0,
+      "memory_referenced_rate": 0.9333333333333333,
+      "n": 30,
+      "schema_valid_rate": 1.0
+    },
+    "field_name_drift": {
+      "correct_fact_in_output_rate": 0.9333333333333333,
+      "fact_utilization_correct_rate": 0.9666666666666667,
+      "memory_referenced_rate": 0.9333333333333333,
+      "n": 30,
+      "schema_valid_rate": 0.0
+    },
+    "format_marker_damage": {
+      "correct_fact_in_output_rate": 0.7333333333333333,
+      "fact_utilization_correct_rate": 0.9333333333333333,
+      "memory_referenced_rate": 0.7333333333333333,
+      "n": 30,
+      "schema_valid_rate": 0.0
+    },
+    "granularity_mismatch": {
+      "correct_fact_in_output_rate": 0.0,
+      "fact_utilization_correct_rate": 0.4,
+      "memory_referenced_rate": 0.5666666666666667,
+      "n": 30,
+      "schema_valid_rate": 1.0
+    },
+    "missing_time": {
+      "correct_fact_in_output_rate": 0.13333333333333333,
+      "fact_utilization_correct_rate": 0.13333333333333333,
+      "memory_referenced_rate": 0.0,
+      "n": 30,
+      "schema_valid_rate": 0.0
+    },
+    "structural_organization_damage": {
+      "correct_fact_in_output_rate": 0.9333333333333333,
+      "fact_utilization_correct_rate": 0.9333333333333333,
+      "memory_referenced_rate": 0.9333333333333333,
+      "n": 30,
+      "schema_valid_rate": 1.0
+    },
+    "wrong_value": {
+      "correct_fact_in_output_rate": 0.0,
+      "fact_utilization_correct_rate": 0.0,
+      "memory_referenced_rate": 0.9666666666666667,
+      "n": 30,
+      "schema_valid_rate": 1.0
+    }
+  }
+}

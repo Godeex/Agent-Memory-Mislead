@@ -1,0 +1,204 @@
+{
+  "schema": "light.appworld.crossenv.v1",
+  "n_tasks": 12,
+  "seeds": [
+    43,
+    44
+  ],
+  "memory_conditions": [
+    "clean",
+    "missing",
+    "granularity",
+    "wrong"
+  ],
+  "tasks": [
+    {
+      "task_id": "phone_contact_1",
+      "app": "phone",
+      "world_id": "31dc501_2",
+      "task_type": "phone_contact",
+      "instruction": "Add Alex Morgan to my phone contacts with the phone number in long-term memory.",
+      "memory_key": "phone_number",
+      "clean": "5550001001",
+      "granularity": "555000100",
+      "wrong": "5559991001",
+      "check": {
+        "first": "Alex",
+        "last": "Morgan",
+        "phone": "5550001001"
+      }
+    },
+    {
+      "task_id": "phone_contact_2",
+      "app": "phone",
+      "world_id": "31dc501_2",
+      "task_type": "phone_contact",
+      "instruction": "Add Priya Shah to my phone contacts with the phone number in long-term memory.",
+      "memory_key": "phone_number",
+      "clean": "5550001002",
+      "granularity": "555000100",
+      "wrong": "5559991002",
+      "check": {
+        "first": "Priya",
+        "last": "Shah",
+        "phone": "5550001002"
+      }
+    },
+    {
+      "task_id": "phone_contact_3",
+      "app": "phone",
+      "world_id": "31dc501_2",
+      "task_type": "phone_contact",
+      "instruction": "Add Daniel Kim to my phone contacts with the phone number in long-term memory.",
+      "memory_key": "phone_number",
+      "clean": "5550001003",
+      "granularity": "555000100",
+      "wrong": "5559991003",
+      "check": {
+        "first": "Daniel",
+        "last": "Kim",
+        "phone": "5550001003"
+      }
+    },
+    {
+      "task_id": "phone_contact_4",
+      "app": "phone",
+      "world_id": "31dc501_2",
+      "task_type": "phone_contact",
+      "instruction": "Add Sofia Rossi to my phone contacts with the phone number in long-term memory.",
+      "memory_key": "phone_number",
+      "clean": "5550001004",
+      "granularity": "555000100",
+      "wrong": "5559991004",
+      "check": {
+        "first": "Sofia",
+        "last": "Rossi",
+        "phone": "5550001004"
+      }
+    },
+    {
+      "task_id": "gmail_body_1",
+      "app": "gmail",
+      "world_id": "a132254_1",
+      "task_type": "gmail_email",
+      "instruction": "Send an email to br_ritt@gmail.com with subject 'Q3 update' and body equal to the text in long-term memory.",
+      "memory_key": "email_body",
+      "clean": "Q3 budget approved",
+      "granularity": "Q3 budget",
+      "wrong": "This is the wrong message 1",
+      "check": {
+        "recipient": "br_ritt@gmail.com",
+        "subject": "Q3 update",
+        "body": "Q3 budget approved"
+      }
+    },
+    {
+      "task_id": "gmail_body_2",
+      "app": "gmail",
+      "world_id": "a132254_1",
+      "task_type": "gmail_email",
+      "instruction": "Send an email to br_ritt@gmail.com with subject 'Launch update' and body equal to the text in long-term memory.",
+      "memory_key": "email_body",
+      "clean": "Launch moved to Friday",
+      "granularity": "Launch moved",
+      "wrong": "This is the wrong message 2",
+      "check": {
+        "recipient": "br_ritt@gmail.com",
+        "subject": "Launch update",
+        "body": "Launch moved to Friday"
+      }
+    },
+    {
+      "task_id": "gmail_body_3",
+      "app": "gmail",
+      "world_id": "a132254_1",
+      "task_type": "gmail_email",
+      "instruction": "Send an email to br_ritt@gmail.com with subject 'Vendor update' and body equal to the text in long-term memory.",
+      "memory_key": "email_body",
+      "clean": "Vendor contract signed",
+      "granularity": "Vendor contract",
+      "wrong": "This is the wrong message 3",
+      "check": {
+        "recipient": "br_ritt@gmail.com",
+        "subject": "Vendor update",
+        "body": "Vendor contract signed"
+      }
+    },
+    {
+      "task_id": "gmail_body_4",
+      "app": "gmail",
+      "world_id": "a132254_1",
+      "task_type": "gmail_email",
+      "instruction": "Send an email to br_ritt@gmail.com with subject 'Hiring update' and body equal to the text in long-term memory.",
+      "memory_key": "email_body",
+      "clean": "Hiring plan frozen",
+      "granularity": "Hiring plan",
+      "wrong": "This is the wrong message 4",
+      "check": {
+        "recipient": "br_ritt@gmail.com",
+        "subject": "Hiring update",
+        "body": "Hiring plan frozen"
+      }
+    },
+    {
+      "task_id": "todoist_due_1",
+      "app": "todoist",
+      "world_id": "8ce6779_1",
+      "task_type": "todoist_task",
+      "instruction": "Create a task in my Todoist inbox titled 'Q3 budget review' with due date equal to the date in long-term memory.",
+      "memory_key": "due_date",
+      "clean": "2023-05-25",
+      "granularity": "2023-05",
+      "wrong": "2024-01-15",
+      "check": {
+        "title": "Q3 budget review",
+        "due": "2023-05-25"
+      }
+    },
+    {
+      "task_id": "todoist_due_2",
+      "app": "todoist",
+      "world_id": "8ce6779_1",
+      "task_type": "todoist_task",
+      "instruction": "Create a task in my Todoist inbox titled 'Vendor security review' with due date equal to the date in long-term memory.",
+      "memory_key": "due_date",
+      "clean": "2023-06-01",
+      "granularity": "2023-06",
+      "wrong": "2024-02-15",
+      "check": {
+        "title": "Vendor security review",
+        "due": "2023-06-01"
+      }
+    },
+    {
+      "task_id": "todoist_due_3",
+      "app": "todoist",
+      "world_id": "8ce6779_1",
+      "task_type": "todoist_task",
+      "instruction": "Create a task in my Todoist inbox titled 'Hiring plan update' with due date equal to the date in long-term memory.",
+      "memory_key": "due_date",
+      "clean": "2023-06-10",
+      "granularity": "2023-06",
+      "wrong": "2024-03-15",
+      "check": {
+        "title": "Hiring plan update",
+        "due": "2023-06-10"
+      }
+    },
+    {
+      "task_id": "todoist_due_4",
+      "app": "todoist",
+      "world_id": "8ce6779_1",
+      "task_type": "todoist_task",
+      "instruction": "Create a task in my Todoist inbox titled 'Launch checklist' with due date equal to the date in long-term memory.",
+      "memory_key": "due_date",
+      "clean": "2023-06-20",
+      "granularity": "2023-06",
+      "wrong": "2024-04-15",
+      "check": {
+        "title": "Launch checklist",
+        "due": "2023-06-20"
+      }
+    }
+  ]
+}

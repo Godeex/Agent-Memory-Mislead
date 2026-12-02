@@ -1,0 +1,4 @@
+# Execution environment (Python 3.10). Install ToolSandbox separately at the pinned commit.
+numpy==1.26.4
+polars==0.20.31
+requests==2.32.3

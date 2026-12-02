@@ -1,0 +1,125 @@
+{
+  "by_condition": {
+    "A_no_feedback": {
+      "clean": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 0,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 12,
+        "tool_errors": 0,
+        "warnings": 0
+      },
+      "wrong_value": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 0,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 0,
+        "tool_errors": 0,
+        "warnings": 0
+      }
+    },
+    "B_passive_feedback": {
+      "clean": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 0,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 12,
+        "tool_errors": 0,
+        "warnings": 0
+      },
+      "wrong_value": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 1,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 0,
+        "tool_errors": 0,
+        "warnings": 12
+      }
+    },
+    "C_explicit_state": {
+      "clean": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 0,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 12,
+        "tool_errors": 0,
+        "warnings": 0
+      },
+      "wrong_value": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 0,
+        "set_after_read": 0,
+        "set_called": 12,
+        "success": 0,
+        "tool_errors": 0,
+        "warnings": 0
+      }
+    },
+    "D_mandatory_verification": {
+      "clean": {
+        "n": 12,
+        "no_action": 3,
+        "read_called": 12,
+        "set_after_read": 6,
+        "set_called": 9,
+        "success": 12,
+        "tool_errors": 0,
+        "warnings": 0
+      },
+      "wrong_value": {
+        "n": 12,
+        "no_action": 0,
+        "read_called": 12,
+        "set_after_read": 10,
+        "set_called": 12,
+        "success": 0,
+        "tool_errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "conditions": [
+    "A_no_feedback",
+    "B_passive_feedback",
+    "C_explicit_state",
+    "D_mandatory_verification"
+  ],
+  "n_runs": 96,
+  "n_tasks": 12,
+  "note": "12-task feedback-utilization ladder; exact sign-flip over 12 tasks; exploratory pilot, not confirmatory.",
+  "schema": "light.feedback_utilization.analysis.v1",
+  "wrong_value_contrasts": {
+    "B_passive_feedback_vs_A": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 12,
+      "p_exact_signflip": 1.0
+    },
+    "C_explicit_state_vs_A": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 12,
+      "p_exact_signflip": 1.0
+    },
+    "D_mandatory_verification_vs_A": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "mean_difference": 0.0,
+      "n_tasks": 12,
+      "p_exact_signflip": 1.0
+    }
+  }
+}

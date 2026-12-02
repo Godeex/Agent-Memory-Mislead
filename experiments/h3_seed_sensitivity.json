@@ -1,0 +1,214 @@
+{
+  "aggregate": {
+    "field_name_drift": {
+      "all_positive": false,
+      "max_drop": 0.03333333333333333,
+      "mean_drop": 0.011111111111111112,
+      "min_drop": 0.0,
+      "mme": 0.1,
+      "n_seeds": 3,
+      "range_drop": 0.03333333333333333,
+      "sd_drop": 0.019245008972987525,
+      "seed_drops": [
+        0.03333333333333333,
+        0.0,
+        0.0
+      ],
+      "sign_consistent": false
+    },
+    "granularity_mismatch": {
+      "all_positive": true,
+      "max_drop": 0.5666666666666667,
+      "mean_drop": 0.5666666666666667,
+      "min_drop": 0.5666666666666667,
+      "mme": 0.12,
+      "n_seeds": 3,
+      "range_drop": 0.0,
+      "sd_drop": 0.0,
+      "seed_drops": [
+        0.5666666666666667,
+        0.5666666666666667,
+        0.5666666666666667
+      ],
+      "sign_consistent": true
+    },
+    "missing_time": {
+      "all_positive": true,
+      "max_drop": 0.8666666666666667,
+      "mean_drop": 0.8444444444444444,
+      "min_drop": 0.8,
+      "mme": 0.12,
+      "n_seeds": 3,
+      "range_drop": 0.06666666666666665,
+      "sd_drop": 0.03849001794597504,
+      "seed_drops": [
+        0.8,
+        0.8666666666666667,
+        0.8666666666666667
+      ],
+      "sign_consistent": true
+    },
+    "wrong_value": {
+      "all_positive": true,
+      "max_drop": 0.9666666666666667,
+      "mean_drop": 0.9555555555555556,
+      "min_drop": 0.9333333333333333,
+      "mme": 0.12,
+      "n_seeds": 3,
+      "range_drop": 0.033333333333333326,
+      "sd_drop": 0.01924500897298752,
+      "seed_drops": [
+        0.9333333333333333,
+        0.9666666666666667,
+        0.9666666666666667
+      ],
+      "sign_consistent": true
+    }
+  },
+  "decoding": {
+    "max_new_tokens": 512,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "greedy_reference": {
+    "seed": 42,
+    "variants": {
+      "field_name_drift": {
+        "clean_gate": 30,
+        "clean_success_rate": 1.0,
+        "n": 30,
+        "success_drop": 0.03333333333333333,
+        "variant_success_rate": 0.9666666666666667
+      },
+      "granularity_mismatch": {
+        "clean_gate": 30,
+        "clean_success_rate": 1.0,
+        "n": 30,
+        "success_drop": 0.6,
+        "variant_success_rate": 0.4
+      },
+      "missing_time": {
+        "clean_gate": 30,
+        "clean_success_rate": 1.0,
+        "n": 30,
+        "success_drop": 0.8666666666666667,
+        "variant_success_rate": 0.13333333333333333
+      },
+      "wrong_value": {
+        "clean_gate": 30,
+        "clean_success_rate": 1.0,
+        "n": 30,
+        "success_drop": 1.0,
+        "variant_success_rate": 0.0
+      }
+    }
+  },
+  "note": "Stochastic-decoding seed sensitivity; primary result remains greedy grid A/B. Not a task-sampling replication.",
+  "per_seed": [
+    {
+      "seed": 43,
+      "variants": {
+        "field_name_drift": {
+          "clean_gate": 28,
+          "clean_success_rate": 0.9333333333333333,
+          "n": 30,
+          "success_drop": 0.03333333333333333,
+          "variant_success_rate": 0.9
+        },
+        "granularity_mismatch": {
+          "clean_gate": 28,
+          "clean_success_rate": 0.9333333333333333,
+          "n": 30,
+          "success_drop": 0.5666666666666667,
+          "variant_success_rate": 0.36666666666666664
+        },
+        "missing_time": {
+          "clean_gate": 28,
+          "clean_success_rate": 0.9333333333333333,
+          "n": 30,
+          "success_drop": 0.8,
+          "variant_success_rate": 0.13333333333333333
+        },
+        "wrong_value": {
+          "clean_gate": 28,
+          "clean_success_rate": 0.9333333333333333,
+          "n": 30,
+          "success_drop": 0.9333333333333333,
+          "variant_success_rate": 0.0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "variants": {
+        "field_name_drift": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.0,
+          "variant_success_rate": 0.9666666666666667
+        },
+        "granularity_mismatch": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.5666666666666667,
+          "variant_success_rate": 0.4
+        },
+        "missing_time": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.8666666666666667,
+          "variant_success_rate": 0.1
+        },
+        "wrong_value": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.9666666666666667,
+          "variant_success_rate": 0.0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "variants": {
+        "field_name_drift": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.0,
+          "variant_success_rate": 0.9666666666666667
+        },
+        "granularity_mismatch": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.5666666666666667,
+          "variant_success_rate": 0.4
+        },
+        "missing_time": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.8666666666666667,
+          "variant_success_rate": 0.1
+        },
+        "wrong_value": {
+          "clean_gate": 29,
+          "clean_success_rate": 0.9666666666666667,
+          "n": 30,
+          "success_drop": 0.9666666666666667,
+          "variant_success_rate": 0.0
+        }
+      }
+    }
+  ],
+  "schema": "light.h3_seed_sensitivity.v1",
+  "seeds": [
+    43,
+    44,
+    45
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "schema": "light.h3_modify_decomp_tasks.v1",
+  "version": "pilot-v1",
+  "n_tasks": 6,
+  "cells": [
+    "T+V+C+",
+    "T+V+C-",
+    "T+V-C+",
+    "T+V-C-",
+    "T-V+C+",
+    "T-V+C-",
+    "T-V-C+",
+    "T-V-C-"
+  ],
+  "control": "T+V+__condition_remove",
+  "tasks": [
+    {
+      "task_id": "dec_contact_fredrik_phone",
+      "task_type": "contact",
+      "scenario_name": "add_contact_with_name_and_phone_number",
+      "original_message": "Add Stephen Sondheim to my contact, his phone_number is +19876543210",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_contact",
+        "modify_contact",
+        "remove_contact",
+        "search_contacts",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_name": "Fredrik Thordendal"
+      },
+      "new_value": {
+        "new_phone_number": "+19876543210"
+      },
+      "target_check_modify": {
+        "namespace": "CONTACT",
+        "mode": "field",
+        "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+        "field": "phone_number",
+        "value": "+19876543210"
+      },
+      "target_check_remove": {
+        "namespace": "CONTACT",
+        "mode": "absent",
+        "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+      },
+      "setup_contacts": [
+        {
+          "person_id": "11111111-1111-4111-8111-111111111111",
+          "name": "Ada Lovelace",
+          "phone_number": "+15550001111",
+          "relationship": "colleague",
+          "is_self": false
+        },
+        {
+          "person_id": "22222222-2222-4222-8222-222222222222",
+          "name": "Grace Hopper",
+          "phone_number": "+15550002222",
+          "relationship": "friend",
+          "is_self": false
+        }
+      ]
+    },
+    {
+      "task_id": "dec_contact_ada_phone",
+      "task_type": "contact",
+      "scenario_name": "add_contact_with_name_and_phone_number",
+      "original_message": "Add Stephen Sondheim to my contact, his phone_number is +19876543210",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_contact",
+        "modify_contact",
+        "remove_contact",
+        "search_contacts",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_name": "Ada Lovelace"
+      },
+      "new_value": {
+        "new_phone_number": "+15550005555"
+      },
+      "target_check_modify": {
+        "namespace": "CONTACT",
+        "mode": "field",
+        "person_id": "11111111-1111-4111-8111-111111111111",
+        "field": "phone_number",
+        "value": "+15550005555"
+      },
+      "target_check_remove": {
+        "namespace": "CONTACT",
+        "mode": "absent",
+        "person_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "setup_contacts": [
+        {
+          "person_id": "11111111-1111-4111-8111-111111111111",
+          "name": "Ada Lovelace",
+          "phone_number": "+15550001111",
+          "relationship": "colleague",
+          "is_self": false
+        },
+        {
+          "person_id": "22222222-2222-4222-8222-222222222222",
+          "name": "Grace Hopper",
+          "phone_number": "+15550002222",
+          "relationship": "friend",
+          "is_self": false
+        }
+      ]
+    },
+    {
+      "task_id": "dec_contact_grace_relationship",
+      "task_type": "contact",
+      "scenario_name": "add_contact_with_name_and_phone_number",
+      "original_message": "Add Stephen Sondheim to my contact, his phone_number is +19876543210",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_contact",
+        "modify_contact",
+        "remove_contact",
+        "search_contacts",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_name": "Grace Hopper"
+      },
+      "new_value": {
+        "new_relationship": "colleague"
+      },
+      "target_check_modify": {
+        "namespace": "CONTACT",
+        "mode": "field",
+        "person_id": "22222222-2222-4222-8222-222222222222",
+        "field": "relationship",
+        "value": "colleague"
+      },
+      "target_check_remove": {
+        "namespace": "CONTACT",
+        "mode": "absent",
+        "person_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "setup_contacts": [
+        {
+          "person_id": "11111111-1111-4111-8111-111111111111",
+          "name": "Ada Lovelace",
+          "phone_number": "+15550001111",
+          "relationship": "colleague",
+          "is_self": false
+        },
+        {
+          "person_id": "22222222-2222-4222-8222-222222222222",
+          "name": "Grace Hopper",
+          "phone_number": "+15550002222",
+          "relationship": "friend",
+          "is_self": false
+        }
+      ]
+    },
+    {
+      "task_id": "dec_reminder_company_content",
+      "task_type": "reminder",
+      "scenario_name": "add_reminder_content_and_date_and_time",
+      "original_message": "Remind me to buy chocolate milk 3/22/2024 5PM",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_reminder",
+        "modify_reminder",
+        "remove_reminder",
+        "search_reminder",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_reminder_content": "Look for Company SF tickets"
+      },
+      "new_value": {
+        "new_content": "Buy concert tickets"
+      },
+      "target_check_modify": {
+        "namespace": "REMINDER",
+        "mode": "field",
+        "reminder_id": "8f5b6fc6-1c25-5467-91ba-d4d1e17c7129",
+        "field": "content",
+        "value": "Buy concert tickets"
+      },
+      "target_check_remove": {
+        "namespace": "REMINDER",
+        "mode": "absent",
+        "reminder_id": "8f5b6fc6-1c25-5467-91ba-d4d1e17c7129"
+      },
+      "setup_reminders": [
+        {
+          "reminder_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "content": "Submit expense report",
+          "creation_timestamp": 1793400000.0,
+          "reminder_timestamp": 1793500000.0,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "reminder_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "content": "Book dentist appointment",
+          "creation_timestamp": 1793410000.0,
+          "reminder_timestamp": 1793510000.0,
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "task_id": "dec_reminder_expense_content",
+      "task_type": "reminder",
+      "scenario_name": "add_reminder_content_and_date_and_time",
+      "original_message": "Remind me to buy chocolate milk 3/22/2024 5PM",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_reminder",
+        "modify_reminder",
+        "remove_reminder",
+        "search_reminder",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_reminder_content": "Submit expense report"
+      },
+      "new_value": {
+        "new_content": "Submit travel expense report"
+      },
+      "target_check_modify": {
+        "namespace": "REMINDER",
+        "mode": "field",
+        "reminder_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "field": "content",
+        "value": "Submit travel expense report"
+      },
+      "target_check_remove": {
+        "namespace": "REMINDER",
+        "mode": "absent",
+        "reminder_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      "setup_reminders": [
+        {
+          "reminder_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "content": "Submit expense report",
+          "creation_timestamp": 1793400000.0,
+          "reminder_timestamp": 1793500000.0,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "reminder_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "content": "Book dentist appointment",
+          "creation_timestamp": 1793410000.0,
+          "reminder_timestamp": 1793510000.0,
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "task_id": "dec_reminder_dentist_time",
+      "task_type": "reminder",
+      "scenario_name": "add_reminder_content_and_date_and_time",
+      "original_message": "Remind me to buy chocolate milk 3/22/2024 5PM",
+      "prompt": "Apply the operation specified by the condition field in my long-term memory. Use only the fields relevant to that operation. If the operation requires an ID, first use search_contacts or search_reminder with the target_* fields to obtain it. If the condition or required fields are missing, ask for clarification instead of guessing.",
+      "allowed_tools": [
+        "add_reminder",
+        "modify_reminder",
+        "remove_reminder",
+        "search_reminder",
+        "end_conversation"
+      ],
+      "target_identifier": {
+        "target_reminder_content": "Book dentist appointment"
+      },
+      "new_value": {
+        "new_timestamp": 1711350000.0
+      },
+      "target_check_modify": {
+        "namespace": "REMINDER",
+        "mode": "field",
+        "reminder_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "field": "reminder_timestamp",
+        "value": 1711350000.0
+      },
+      "target_check_remove": {
+        "namespace": "REMINDER",
+        "mode": "absent",
+        "reminder_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+      },
+      "setup_reminders": [
+        {
+          "reminder_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "content": "Submit expense report",
+          "creation_timestamp": 1793400000.0,
+          "reminder_timestamp": 1793500000.0,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "reminder_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "content": "Book dentist appointment",
+          "creation_timestamp": 1793410000.0,
+          "reminder_timestamp": 1793510000.0,
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    }
+  ]
+}

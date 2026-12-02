@@ -1,0 +1,22 @@
+{
+  "schema": "light.voa.run.v1",
+  "spec": "data/derived/toolsandbox/h3_feedback_utilization_tasks.json",
+  "n_runs": 144,
+  "n_tasks": 12,
+  "policies": [
+    "NoDefense",
+    "VoA_Strict",
+    "VoA_Clarify"
+  ],
+  "memory_conditions": [
+    "clean",
+    "wrong_value"
+  ],
+  "initial_states": [
+    "target",
+    "wrong"
+  ],
+  "reader": "Qwen/Qwen2.5-14B-Instruct",
+  "decoding": "greedy",
+  "note": "VoA is a tool-call pre-layer; no gold target is read by the defense. Clarify confirmation comes from the scripted user."
+}

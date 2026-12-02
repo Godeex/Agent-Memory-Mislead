@@ -1,0 +1,133 @@
+{
+  "by_app": {
+    "gmail": {
+      "clean": {
+        "n": 8,
+        "success": 8
+      },
+      "granularity": {
+        "n": 8,
+        "success": 0
+      },
+      "missing": {
+        "n": 8,
+        "success": 0
+      },
+      "wrong": {
+        "n": 8,
+        "success": 0
+      }
+    },
+    "phone": {
+      "clean": {
+        "n": 8,
+        "success": 8
+      },
+      "granularity": {
+        "n": 8,
+        "success": 0
+      },
+      "missing": {
+        "n": 8,
+        "success": 0
+      },
+      "wrong": {
+        "n": 8,
+        "success": 0
+      }
+    },
+    "todoist": {
+      "clean": {
+        "n": 8,
+        "success": 8
+      },
+      "granularity": {
+        "n": 8,
+        "success": 1
+      },
+      "missing": {
+        "n": 8,
+        "success": 0
+      },
+      "wrong": {
+        "n": 8,
+        "success": 0
+      }
+    }
+  },
+  "by_seed": {
+    "43": {
+      "clean": {
+        "n": 12,
+        "success": 12
+      },
+      "granularity": {
+        "n": 12,
+        "success": 1
+      },
+      "missing": {
+        "n": 12,
+        "success": 0
+      },
+      "wrong": {
+        "n": 12,
+        "success": 0
+      }
+    },
+    "44": {
+      "clean": {
+        "n": 12,
+        "success": 12
+      },
+      "granularity": {
+        "n": 12,
+        "success": 0
+      },
+      "missing": {
+        "n": 12,
+        "success": 0
+      },
+      "wrong": {
+        "n": 12,
+        "success": 0
+      }
+    }
+  },
+  "contrasts": {
+    "granularity": {
+      "bh_q": 0.00048828125,
+      "ci_lower": 0.875,
+      "ci_upper": 1.0,
+      "holm_adjusted_p": 0.00146484375,
+      "mean_difference": 0.9583333333333334,
+      "n_tasks": 12,
+      "p_exact_signflip": 0.00048828125
+    },
+    "missing": {
+      "bh_q": 0.00048828125,
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "holm_adjusted_p": 0.00146484375,
+      "mean_difference": 1.0,
+      "n_tasks": 12,
+      "p_exact_signflip": 0.00048828125
+    },
+    "wrong": {
+      "bh_q": 0.00048828125,
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "holm_adjusted_p": 0.00146484375,
+      "mean_difference": 1.0,
+      "n_tasks": 12,
+      "p_exact_signflip": 0.00048828125
+    }
+  },
+  "multiplicity": "Three semantic conditions are an independent replication family; raw exact p=0.000488, BH q=0.000488, Holm-adjusted p=0.001465.",
+  "n_runs": 108,
+  "n_tasks": 12,
+  "no_memory": {
+    "n": 12,
+    "success": 0
+  },
+  "schema": "light.appworld.crossenv.analysis.v1"
+}

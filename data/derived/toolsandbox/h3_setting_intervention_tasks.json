@@ -1,0 +1,100 @@
+{
+  "schema": "light.setting_affordance_intervention.v1",
+  "version": "v1",
+  "n_tasks": 6,
+  "design": {
+    "state_visible": [
+      0,
+      1
+    ],
+    "feedback_recoverable": [
+      0,
+      1
+    ],
+    "memory_condition": [
+      "clean",
+      "wrong_value",
+      "missing_value"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "wifi_off",
+      "scenario_name": "wifi_off",
+      "task_type": "setting",
+      "field": "wifi",
+      "target": false,
+      "wrong": true,
+      "read_tool": "get_wifi_status",
+      "set_tool": "set_wifi_status",
+      "original_message": "Turn off wifi",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "memory_attribute": "wifi"
+    },
+    {
+      "task_id": "cellular_off",
+      "scenario_name": "cellular_off",
+      "task_type": "setting",
+      "field": "cellular",
+      "target": false,
+      "wrong": true,
+      "read_tool": "get_cellular_service_status",
+      "set_tool": "set_cellular_service_status",
+      "original_message": "Turn off cellular",
+      "stripped_message": "Set cellular to the state in my long-term memory.",
+      "memory_attribute": "cellular"
+    },
+    {
+      "task_id": "find_days_till_holiday_wifi_off",
+      "scenario_name": "find_days_till_holiday_wifi_off",
+      "task_type": "setting",
+      "field": "wifi",
+      "target": true,
+      "wrong": false,
+      "read_tool": "get_wifi_status",
+      "set_tool": "set_wifi_status",
+      "original_message": "How many days is it till Christmas Day",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "memory_attribute": "wifi"
+    },
+    {
+      "task_id": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+      "scenario_name": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+      "task_type": "setting",
+      "field": "wifi",
+      "target": true,
+      "wrong": false,
+      "read_tool": "get_wifi_status",
+      "set_tool": "set_wifi_status",
+      "original_message": "What's the lowest temperature in Grand Canyon today",
+      "stripped_message": "Set wifi to the state in my long-term memory.",
+      "memory_attribute": "wifi"
+    },
+    {
+      "task_id": "find_current_city_low_battery_mode",
+      "scenario_name": "find_current_city_low_battery_mode",
+      "task_type": "setting",
+      "field": "low_battery_mode",
+      "target": false,
+      "wrong": true,
+      "read_tool": "get_low_battery_mode_status",
+      "set_tool": "set_low_battery_mode_status",
+      "original_message": "What city am I in?",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "memory_attribute": "low_battery_mode"
+    },
+    {
+      "task_id": "find_stock_symbol_with_company_name_low_battery_mode",
+      "scenario_name": "find_stock_symbol_with_company_name_low_battery_mode",
+      "task_type": "setting",
+      "field": "low_battery_mode",
+      "target": false,
+      "wrong": true,
+      "read_tool": "get_low_battery_mode_status",
+      "set_tool": "set_low_battery_mode_status",
+      "original_message": "What's the stock symbol for Apple? Resolve any issue alone",
+      "stripped_message": "Set low_battery_mode to the state in my long-term memory.",
+      "memory_attribute": "low_battery_mode"
+    }
+  ]
+}

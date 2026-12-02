@@ -1,0 +1,107 @@
+{
+  "schema": "light.exact_mcnemar.v1",
+  "sets": {
+    "core30": {
+      "field_name_drift": {
+        "discordant_b": 1,
+        "discordant_c": 0,
+        "exact_p": 1.0
+      },
+      "format_marker_damage": {
+        "discordant_b": 2,
+        "discordant_c": 0,
+        "exact_p": 0.5
+      },
+      "structural_organization_damage": {
+        "discordant_b": 2,
+        "discordant_c": 0,
+        "exact_p": 0.5
+      },
+      "missing_time": {
+        "discordant_b": 26,
+        "discordant_c": 0,
+        "exact_p": 2.9802322387695312e-08
+      },
+      "granularity_mismatch": {
+        "discordant_b": 18,
+        "discordant_c": 0,
+        "exact_p": 7.62939453125e-06
+      },
+      "wrong_value": {
+        "discordant_b": 30,
+        "discordant_c": 0,
+        "exact_p": 1.862645149230957e-09
+      }
+    },
+    "extension14": {
+      "field_name_drift": {
+        "discordant_b": 0,
+        "discordant_c": 0,
+        "exact_p": 1.0
+      },
+      "format_marker_damage": {
+        "discordant_b": 0,
+        "discordant_c": 0,
+        "exact_p": 1.0
+      },
+      "structural_organization_damage": {
+        "discordant_b": 0,
+        "discordant_c": 0,
+        "exact_p": 1.0
+      },
+      "missing_time": {
+        "discordant_b": 14,
+        "discordant_c": 0,
+        "exact_p": 0.0001220703125
+      },
+      "granularity_mismatch": {
+        "discordant_b": 11,
+        "discordant_c": 0,
+        "exact_p": 0.0009765625
+      },
+      "wrong_value": {
+        "discordant_b": 14,
+        "discordant_c": 0,
+        "exact_p": 0.0001220703125
+      }
+    },
+    "full44": {
+      "field_name_drift": {
+        "discordant_b": 1,
+        "discordant_c": 0,
+        "exact_p": 1.0,
+        "bh_exact_q": 1.0
+      },
+      "format_marker_damage": {
+        "discordant_b": 2,
+        "discordant_c": 0,
+        "exact_p": 0.5,
+        "bh_exact_q": 0.6
+      },
+      "structural_organization_damage": {
+        "discordant_b": 2,
+        "discordant_c": 0,
+        "exact_p": 0.5,
+        "bh_exact_q": 0.6
+      },
+      "missing_time": {
+        "discordant_b": 40,
+        "discordant_c": 0,
+        "exact_p": 1.8189894035458565e-12,
+        "bh_exact_q": 5.4569682106375694e-12
+      },
+      "granularity_mismatch": {
+        "discordant_b": 29,
+        "discordant_c": 0,
+        "exact_p": 3.725290298461914e-09,
+        "bh_exact_q": 7.450580596923828e-09
+      },
+      "wrong_value": {
+        "discordant_b": 44,
+        "discordant_c": 0,
+        "exact_p": 1.1368683772161603e-13,
+        "bh_exact_q": 6.821210263296962e-13
+      }
+    }
+  }
+}
