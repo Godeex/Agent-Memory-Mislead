@@ -1,6 +1,6 @@
 {
   "schema": "anon.repro_manifest.v1",
-  "generated_at": "2026-12-01T08:52:51.799623+00:00",
+  "generated_at": "2026-12-24T08:33:47.445328+00:00",
   "paper": "When Memory Misleads: Semantic Corruption and Stateful Tool-Use Failure in LLM Agents",
   "project": "Anonymous submission",
   "python": "3.10",
@@ -55,7 +55,17 @@
     "feedback_ladder_wrong": "0/48",
     "feedback_fallible_wrong": "0/24",
     "extension_missing": "14/14",
-    "extension_wrong": "14/14"
+    "extension_wrong": "14/14",
+    "ordinary_prompt_runs": 352,
+    "ordinary_prompt_nomem_success": "34/44",
+    "ordinary_prompt_clean_success": "35/44",
+    "ordinary_prompt_missing_success": "34/44",
+    "ordinary_prompt_granularity_success": "25/44",
+    "ordinary_prompt_intrinsic_smf_missing_success": "0/44",
+    "ordinary_prompt_intrinsic_smf_granularity_success": "25/44",
+    "ordinary_prompt_intrinsic_smf_missing_blocked": "42/44",
+    "ordinary_prompt_intrinsic_smf_missing_delta_pp": -77.27272727272727,
+    "ordinary_prompt_intrinsic_smf_granularity_delta_pp": -20.454545454545457
   },
   "files": [
     {
@@ -70,8 +80,8 @@
     },
     {
       "path": "KNOWN_LIMITATIONS.md",
-      "size_bytes": 6693,
-      "sha256": "eba299a786f95bd18d6c0ace7fbd0b5f0a998640dfb8a52aa23d800c26573c81"
+      "size_bytes": 7499,
+      "sha256": "a48b20259624792a191b8a534e91775a4676fc09880753c1a83813cffdaa9fac"
     },
     {
       "path": "LICENSE",
@@ -80,8 +90,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 24121,
-      "sha256": "6733d8adfe82cd7592d249e7b9ffd67700a93ed2c0072bba79a4ebd6c331333a"
+      "size_bytes": 28314,
+      "sha256": "ffa8423a8fa5d3ff3ef432d129ee0ae29639bf4252e428b669fcb2ead33593a8"
     },
     {
       "path": "THIRD_PARTY_LICENSES.md",
@@ -294,49 +304,49 @@
       "sha256": "2283d5566b38210fbfb9fcb06619f1d0a8101bff9df974ea8afc3393508e9015"
     },
     {
-      "path": "paper/figures/fig1_design.png",
-      "size_bytes": 60883,
-      "sha256": "7d88cabdeea5b0ca430b9cca021a316cd15f295451f898cc1861d5ce8dcc945b"
+      "path": "paper/figures/fig1_design.pdf",
+      "size_bytes": 95716,
+      "sha256": "3d4f02a192531acfb74f71f52a17c05f0eacb2e6aab731c2d56a99a72480a459"
     },
     {
-      "path": "paper/figures/fig2_main_effects.png",
-      "size_bytes": 61241,
-      "sha256": "9e4b4cc189641b32ad1c3b1e3ed251c0ad9eddda0fa03427d81ced909b34d011"
+      "path": "paper/figures/fig2_main_effects.pdf",
+      "size_bytes": 14420,
+      "sha256": "0c63638428d2e9e8473948538b33b50e48fde546e1a200d9bb22d61b00117fd2"
     },
     {
-      "path": "paper/figures/fig3_task_type.png",
-      "size_bytes": 61346,
-      "sha256": "926b904204e765ea2876e09271043039768d1a1bbed37e1c5314c837434c3759"
+      "path": "paper/figures/fig3_task_type.pdf",
+      "size_bytes": 21673,
+      "sha256": "053c691f3e1f8dad7a471f148e5dcd0a99e8cf2c6dc1dabcfe81e83a054d5fbd"
     },
     {
-      "path": "paper/figures/fig4_cross_reader.png",
-      "size_bytes": 36438,
-      "sha256": "d75e08d43f6f20abbe8997aac9b80ca6de2080fbef48f830472b9f170527bd1e"
+      "path": "paper/figures/fig4_cross_reader.pdf",
+      "size_bytes": 12524,
+      "sha256": "14b45253dc3b0cc11aebf438d0320d5d6d68fe140f6b37e1ab1693c483c72bfd"
     },
     {
-      "path": "paper/figures/fig5_mechanism.png",
-      "size_bytes": 103596,
-      "sha256": "fffd2b9012876d1431d709af5479f805d8b9467490e4b06127cae1e2397558ad"
+      "path": "paper/figures/fig5_mechanism.pdf",
+      "size_bytes": 15007,
+      "sha256": "73b201c939173587c5db3ac0f51232c1521444c89c09c2fabad08f51a8e5fdb0"
     },
     {
-      "path": "paper/figures/fig6_affordance.png",
-      "size_bytes": 32309,
-      "sha256": "2b8f9fb427bcc94522ec8a7e1e3193e546863c14f54e00c6869f19626dfe21bb"
+      "path": "paper/figures/fig6_affordance.pdf",
+      "size_bytes": 11688,
+      "sha256": "d5c1fc31e3270676251edd5e7a56d986aa7f0115d8543bb17dd0245a132e719e"
     },
     {
-      "path": "paper/figures/fig_crossenv.png",
-      "size_bytes": 61931,
-      "sha256": "3cd21bab831427d8be081a373ebe42dd007758d82c8d49e6b1a2efdb757db202"
+      "path": "paper/figures/fig_crossenv.pdf",
+      "size_bytes": 13335,
+      "sha256": "5d08cf6bf5f5a2f63853857cc5d3fe9e2e2749203e5adb76abbe446be11fd508"
     },
     {
-      "path": "paper/figures/fig_readers.png",
-      "size_bytes": 71257,
-      "sha256": "353eec06fc84e531922b5aa6a3f576696ead4a2ff5e613d962e9b117e7aa8bc8"
+      "path": "paper/figures/fig_readers.pdf",
+      "size_bytes": 13968,
+      "sha256": "cff26ac4af55e52dc8cf8cb0a41a2afb5a2ae320bf3e0b7c2621b07e7a99fb2e"
     },
     {
-      "path": "paper/figures/fig_trace.png",
-      "size_bytes": 610285,
-      "sha256": "3d99b6f222761eec9df87565f34346468987ab1503e52e852efa4d469f4f0aa0"
+      "path": "paper/figures/fig_trace.pdf",
+      "size_bytes": 53163,
+      "sha256": "a9cf40bca4fcd3af72953c1a14b0b34cd93918ecbef9ed2de0107fa33073a600"
     },
     {
       "path": "requirements-reader.txt",
@@ -494,6 +504,26 @@
       "sha256": "d09ac44f7229fe706b6d1935469c2beed980a65f633d233463a67b52d16f1573"
     },
     {
+      "path": "runs/EXP-36-ORDINARY-REDUNDANT/REPORT.md",
+      "size_bytes": 3051,
+      "sha256": "a8a63818f8c9bd0937a547ce45315649fddc2f283e09808ce75e82e7b58b3208"
+    },
+    {
+      "path": "runs/EXP-36-ORDINARY-REDUNDANT/analysis.json",
+      "size_bytes": 14853,
+      "sha256": "d6c9313b6dad0a1b27dc4259d3f5d0f3936edbbed3a4d474d1695df367eddcba"
+    },
+    {
+      "path": "runs/EXP-36-ORDINARY-REDUNDANT/ordinary_redundant_summary.csv",
+      "size_bytes": 152251,
+      "sha256": "8958e710b24fc410359d42ce96a888a5dc51d51197f023972b2d17696be40aa4"
+    },
+    {
+      "path": "runs/EXP-36-ORDINARY-REDUNDANT/run_manifest.json",
+      "size_bytes": 3202,
+      "sha256": "ebb7b3889e705327b993adbb1097ab2ed1d58f1a5a86fb4cd3d26a48f54b093d"
+    },
+    {
       "path": "runs/EXP-H3-SEED-43/h3_grid_summary.csv",
       "size_bytes": 28543,
       "sha256": "8df7720beabb02b21c730c6a7de3ed8d06b5720a1292b3b2d36ac8940c5d34b8"
@@ -532,6 +562,11 @@
       "path": "scripts/analyze_appworld_crossenv.py",
       "size_bytes": 4025,
       "sha256": "47cc9b588909ef81239074d13750548ba479760c321ce896f27d1f0c7256947d"
+    },
+    {
+      "path": "scripts/analyze_external_validity_ordinary.py",
+      "size_bytes": 9043,
+      "sha256": "7767473c2653511ed803347ec1e95d1a133ca6bd5b3c336aada67ee075f5f667"
     },
     {
       "path": "scripts/analyze_feedback_utilization.py",
@@ -620,8 +655,8 @@
     },
     {
       "path": "scripts/plot_paper_figures.py",
-      "size_bytes": 10258,
-      "sha256": "1cf049cbee584c5d315092489bf471b2bcd14351a02671432a2f4b66be314191"
+      "size_bytes": 10691,
+      "sha256": "26fb978494b71f2b66582c0a02f690d6c7187732038efc31a385cbd4a67a1816"
     },
     {
       "path": "scripts/plot_reader_effects.py",
@@ -674,6 +709,11 @@
       "sha256": "eef9a05851c893223d861879f6208d0dec09463a3587db309a3c7da921cc6e5b"
     },
     {
+      "path": "scripts/run_external_validity_ordinary.py",
+      "size_bytes": 11680,
+      "sha256": "eb6ddf479a7d73921eaf5afb9397fa5baf11c6b83fe49157a69df28d6bb40827"
+    },
+    {
       "path": "scripts/run_feedback_utilization.py",
       "size_bytes": 13890,
       "sha256": "b192fd3d09f5825729969b4ab343fa110a8741381c13c1214b5447ac6cc17b81"
@@ -704,14 +744,19 @@
       "sha256": "e43c4549596ba34276deb67660ad862391d3cea9dfbc0e7f055525adc686370c"
     },
     {
+      "path": "scripts/smf_agent.py",
+      "size_bytes": 9413,
+      "sha256": "2a3df22cfa8ec2de1ceb64c6f025d6381d7b404444e4b8a6c13d320580464465"
+    },
+    {
       "path": "scripts/tool_sandbox_local_agent.py",
-      "size_bytes": 9694,
-      "sha256": "a24fc71a24e3b0d5de2e7818ee03f8c79036c44013cfa3247d2679b4c922b0a9"
+      "size_bytes": 9787,
+      "sha256": "d53b0374c1fcedcb754b120cdec47f6669849c0fe0620c5509d84308d81f99db"
     },
     {
       "path": "scripts/verify_release.py",
-      "size_bytes": 8943,
-      "sha256": "37009fb3b013f476508317581c07863e2f5cb73248c4a327346224b95738b9a1"
+      "size_bytes": 11564,
+      "sha256": "31646c8d83a87a2c7cc12a370b2b437ffd24577c2cce6bc4cc259490536f0337"
     }
   ]
 }

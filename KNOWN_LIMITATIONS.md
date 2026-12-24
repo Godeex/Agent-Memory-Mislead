@@ -92,3 +92,17 @@ source of the intended target. Do not generalize this to all possible defenses.
 `Wrong attempts` counts a set call carrying the wrong value, including blocked
 calls. `Final violations` counts final DB != target. Per-transition harmful writes
 are not claimed. VoA does not read the gold target.
+
+
+## 14. Ordinary-prompt extension is bounded
+
+The ordinary-prompt experiment keeps the task-critical fact in each task's
+prompt and adds structured memory only as supplemental context. It shows that
+the large memory-exclusive failure increases attenuate when the prompt still
+contains the correct fact, but it is a one-reader, 44-task boundary experiment
+with a neutral scripted follow-up, not an estimate of deployment prevalence.
+Under IntrinsicSMF, missing-memory blocking produces no task-success gain and
+can sharply reduce success because the gate ignores correct prompt evidence.
+For the 14 extension tasks, the released runner reconstructs the ordinary
+prompt from `stripped_message` with the target `memory_value` restored; the
+stored `original_message` metadata was a base-scenario placeholder.

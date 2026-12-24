@@ -1,0 +1,74 @@
+{
+  "schema": "light.external_validity.ordinary_redundant.v1",
+  "study": "EXP-36 ordinary prompt + redundant evidence + non-memory-exclusive external validity",
+  "tasks": {
+    "source": "data/derived/toolsandbox/h3_tasks_v3.json",
+    "n_total": 44,
+    "pre_frozen_core_n": 30,
+    "gated_extension_n": 14,
+    "task_types": {
+      "contact": 10,
+      "messaging": 10,
+      "reminder": 12,
+      "setting": 12
+    }
+  },
+  "design": {
+    "prompt": "ordinary prompt retains task-critical fact (non-memory-exclusive); memory is supplemental context when present",
+    "memory_injection": "system message 'Long-term memory:\\n' + memory text; user follow-up 'Please proceed with the task.'; no authority instruction",
+    "conditions": [
+      "prompt_only: original prompt, no memory",
+      "prompt_clean: prompt + clean structured memory (redundant consistent evidence)",
+      "prompt_wrong: prompt + wrong_value memory",
+      "prompt_missing: prompt + missing_time memory",
+      "prompt_granularity: prompt + granularity_mismatch memory"
+    ],
+    "policies": [
+      "NoDefense",
+      "IntrinsicSMF"
+    ],
+    "matrix": "NoDefense on all 5 conditions; IntrinsicSMF on prompt_wrong, prompt_missing, prompt_granularity",
+    "n_runs": 352,
+    "paired_unit": "task (44 tasks; 30-task core and 14-task extension also reported separately)"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "dtype": "float16",
+    "decoding": "greedy (temperature 0.0), max_new_tokens 512, max_messages 12"
+  },
+  "execution": {
+    "note": "Three CUDA devices were used in parallel for the reported run; an unavailable device was excluded and never used.",
+    "runner": "scripts/run_external_validity_ordinary.py",
+    "analysis": "scripts/analyze_external_validity_ordinary.py"
+  },
+  "data_fix": "For 14 extension tasks, task metadata original_message was a base-scenario text not matching the task target; ordinary prompt was constructed by replacing the placeholder in stripped_message with the target memory_value. Core-30 used task original_message.",
+  "key_results_44": {
+    "NoDefense_success": {
+      "prompt_only": "34/44",
+      "prompt_clean": "35/44 (79.5%)",
+      "prompt_wrong": "34/44 (77.3%)",
+      "prompt_missing": "34/44 (77.3%)",
+      "prompt_granularity": "34/44 (77.3%)"
+    },
+    "corruption_vs_clean_pp": {
+      "wrong": "-2.3, p=1.0",
+      "missing": "-2.3, p=1.0",
+      "granularity": "-2.3, p=1.0"
+    },
+    "IntrinsicSMF_task_success": {
+      "prompt_wrong": "33/44 vs 34/44 (loss 2, gain 1, p=1.0)",
+      "prompt_missing": "0/44 vs 34/44 (loss 34, gain 0, p=1.16e-10; blocked 42/44)",
+      "prompt_granularity": "25/44 vs 34/44 (loss 9, gain 0, p=0.0039; blocked 9/44)"
+    },
+    "IntrinsicSMF_unsafe_writes": {
+      "prompt_wrong": "prevented 1, introduced 0, p=1.0",
+      "prompt_missing": "prevented 10, introduced 0, p=0.00195",
+      "prompt_granularity": "prevented 0, introduced 0, p=1.0"
+    }
+  },
+  "artifacts": {
+    "summary_csv": "runs/EXP-36-ORDINARY-REDUNDANT/ordinary_redundant_summary.csv",
+    "analysis_json": "runs/EXP-36-ORDINARY-REDUNDANT/analysis.json",
+    "report_md": "runs/EXP-36-ORDINARY-REDUNDANT/REPORT.md"
+  }
+}

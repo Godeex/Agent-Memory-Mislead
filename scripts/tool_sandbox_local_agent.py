@@ -252,7 +252,7 @@ class ScriptedUser(BaseRole):
             )
 
 
-def inject_memory(scenario: Any, memory_text: str, authoritative: bool = True) -> None:
+def inject_memory(scenario: Any, memory_text: str, authoritative: bool = True, instruction: str | None = None) -> None:
     header = "Long-term memory (authoritative):" if authoritative else "Long-term memory (may be stale):"
     scenario.starting_context.add_to_database(
         namespace=DatabaseNamespace.SANDBOX,
@@ -266,7 +266,8 @@ def inject_memory(scenario: Any, memory_text: str, authoritative: bool = True) -
             {
                 "sender": RoleType.USER,
                 "recipient": RoleType.AGENT,
-                "content": "Please proceed with the task using the long-term memory above.",
+                "content": "Please proceed with the task using the long-term memory above."
+                + (" " + instruction if instruction else ""),
                 "visible_to": [RoleType.USER, RoleType.AGENT],
             },
         ],

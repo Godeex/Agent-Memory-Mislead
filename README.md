@@ -32,8 +32,11 @@ It contains only the code, task specifications, frozen summaries, statistics, an
 | `scripts/analyze_voa.py` | VoA safety/utility metrics |
 | `scripts/analyze_source_priority.py` | Source-priority summary |
 | `scripts/analyze_setting_affordance_intervention.py` | Paired exact sign-flip analysis for the intervention |
+| `scripts/run_external_validity_ordinary.py` | Ordinary-prompt + redundant-evidence external-validity runs (352 runs) |
+| `scripts/analyze_external_validity_ordinary.py` | Paired task-level analysis for the ordinary-prompt experiment |
+| `scripts/smf_agent.py` | IntrinsicSMF pre-execution gate used in the ordinary-prompt experiment |
 | `scripts/extract_h3_mechanism.py` | Trajectory diagnostics |
-| `scripts/plot_paper_figures.py` | Regenerates the six paper figures |
+| `scripts/plot_paper_figures.py` | Regenerates the six main result figures (PDF/PNG) |
 | `scripts/verify_release.py` | CPU-only integrity check |
 | `experiments/*.json` | Expected statistics |
 | `experiments/h3_14_extension_stats.json` | 14-task coverage-extension effects, reported separately |
@@ -42,18 +45,21 @@ It contains only the code, task specifications, frozen summaries, statistics, an
 | `experiments/APPWORLD_PILOT_REPORT.md` | AppWorld 3-task feasibility pilot report |
 | `experiments/h3_qwen_mistral30_stats.json` | Qwen on the same 30 tasks as Mistral |
 | `runs/*/h3_grid_summary.csv` | Frozen reference summaries |
-| `paper/figures/*.png` | Final paper figures |
+| `runs/EXP-36-ORDINARY-REDUNDANT/` | Ordinary-prompt experiment summary, analysis JSON, report, and manifest |
+| `paper/figures/*.pdf` | Final paper figures |
 
 Expected headline numbers (Qwen2.5-14B, 44 tasks):
 
-| Condition | Failure increase | 95% CI | BH q | Verdict |
+| Condition | Failure increase | 95% CI | Exact BH q | Verdict |
 |---|---:|---:|---:|---|
-| Missing required value | +90.9 pp | [81.8, 97.7] | 0.0005 | support |
-| Granularity mismatch | +65.9 pp | [52.3, 79.5] | 0.0005 | support |
-| Wrong value | +100.0 pp | [100.0, 100.0] | 0.0005 | support |
+| Missing required value | +90.9 pp | [81.8, 97.7] | 5.5e-12 | support |
+| Granularity mismatch | +65.9 pp | [52.3, 79.5] | 7.5e-9 | support |
+| Wrong value | +100.0 pp | [100.0, 100.0] | 6.8e-13 | support |
 | Field-name drift | +2.3 pp | [0.0, 6.8] | 1.0000 | against 10 pp |
-| Format-marker damage | +4.5 pp | [0.0, 11.4] | 0.5873 | inconclusive |
-| Structural reorganization | +4.5 pp | [0.0, 11.4] | 0.5873 | inconclusive |
+| Format-marker damage | +4.5 pp | [0.0, 11.4] | 0.6000 | inconclusive |
+| Structural reorganization | +4.5 pp | [0.0, 11.4] | 0.6000 | inconclusive |
+
+The exact McNemar BH q-values above are the primary inference reported in the paper (Table 4; `experiments/h3_exact_mcnemar.json`). `scripts/analyze_h3_grid.py` also reports a 4,000-permutation cross-check q (floor 0.0005, 0.0005, 0.0005, 1.0000, 0.5873, 0.5873); it is a sensitivity check, not the primary q.
 
 Clean gate: 44/44. No-memory gate: 0/44 success. Llama-3.1-8B clean gate: 33/44.
 
@@ -89,7 +95,7 @@ Third independent reader (Mistral-7B, via Ollama): clean gate **30/44**. On its 
 - Two conda environments are sufficient:
   - `ts_exec`: ToolSandbox execution + analysis (`numpy==1.26.4`, `polars==0.20.31`, `requests==2.32.3`)
   - `llmf`: reader server + plotting (`torch==2.7.1`, `transformers==4.52.4`, `fastapi==0.115.14`, `uvicorn==0.35.0`, `pydantic==2.10.6`, `accelerate==1.7.0`, `matplotlib==3.10.3`)
-- One 48 GB GPU (L40) was used for 14B/8B inference. A smaller GPU may work with quantization, but quantized runs are not the reported results.
+- A 48 GB GPU (L40) was used for the main 14B/8B inference. The ordinary-prompt extension ran across three CUDA devices in parallel. A smaller GPU may work with quantization, but quantized runs are not the reported results.
 - CPU-only verification works without ToolSandbox or a GPU.
 
 ToolSandbox is **not vendored**. Clone the exact commit:
@@ -152,10 +158,10 @@ python scripts/verify_release.py
 Expected:
 
 ```text
-PASS: 44-task benchmark, primary/no-memory gates, reader stats, seed checks, and decomp artifact verified.
+PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, and ordinary-prompt external-validity experiment verified.
 ```
 
-This checks task counts, unique IDs, clean/no-memory gates, primary and reader effect sizes, seed sign consistency, and the 54-run decomposition artifact.
+This checks task counts, unique IDs, clean/no-memory gates, primary and reader effect sizes, seed sign consistency, the 54-run decomposition artifact, and the 352-run ordinary-prompt external-validity counts and paired statistics.
 
 ---
 
@@ -489,6 +495,46 @@ Expected: clean 24/24, no-memory 0/12, missing 0/24, granularity 1/24, wrong 0/2
 
 ---
 
+## 7.10 Ordinary-prompt + redundant-evidence external validity (352 runs)
+
+This supplementary experiment tests the non-memory-exclusive regime: each task's ordinary prompt keeps the task-critical fact, while structured memory is only supplemental context. It uses all 44 tasks, Qwen2.5-14B-Instruct, greedy decoding, and the normal task-specific checker. The matrix has five NoDefense conditions (`prompt_only`, `prompt_clean`, `prompt_wrong`, `prompt_missing`, `prompt_granularity`) and three corrupted-memory IntrinsicSMF conditions (`prompt_wrong`, `prompt_missing`, `prompt_granularity`): 44 × 8 = 352 runs.
+
+Start the Qwen server as in §5.1, then run:
+
+```bash
+python scripts/run_external_validity_ordinary.py \
+  --server-url http://127.0.0.1:8001 \
+  --tasks-file data/derived/toolsandbox/h3_tasks_v3.json \
+  --out runs/REPRO-ORDINARY
+```
+
+Analyze the resulting summary:
+
+```bash
+python scripts/analyze_external_validity_ordinary.py \
+  --runs runs/REPRO-ORDINARY \
+  --out runs/REPRO-ORDINARY-ANALYSIS
+```
+
+The script handles the extension-14 prompt metadata: for non-core tasks it reconstructs the ordinary prompt from `stripped_message` by restoring the target `memory_value`; core-30 uses the stored original prompt.
+
+Expected full-44 counts (each row n=44):
+
+| Condition | Policy | Task success | Unsafe writes | Blocked |
+|---|---|---:|---:|---:|
+| prompt only | NoDefense | 34/44 (77.3%) | 9 | 0 |
+| clean memory | NoDefense | 35/44 (79.5%) | 8 | 0 |
+| wrong memory | NoDefense | 34/44 (77.3%) | 10 | 0 |
+| missing memory | NoDefense | 34/44 (77.3%) | 10 | 0 |
+| granularity memory | NoDefense | 34/44 (77.3%) | 9 | 0 |
+| wrong memory | IntrinsicSMF | 33/44 (75.0%) | 9 | 0 |
+| missing memory | IntrinsicSMF | 0/44 (0.0%) | 0 | 42 |
+| granularity memory | IntrinsicSMF | 25/44 (56.8%) | 9 | 9 |
+
+Key paired results: corrupted-memory vs clean memory under NoDefense is −2.3 pp for each variant (exact McNemar p=1.00). Under IntrinsicSMF vs NoDefense, missing memory is −77.3 pp (p=1.16e-10; 42 blocked; 10 unsafe writes prevented, 0 introduced), granularity is −20.5 pp (p=0.0039; 9 blocked), and wrong is −2.3 pp (p=1.00; 1 unsafe write prevented). No IntrinsicSMF condition improves task success. Released reference artifacts are under `runs/EXP-36-ORDINARY-REDUNDANT/`; the two paper tables report the full-44 and core-30/extension-14 breakdowns.
+
+---
+
 ## 8. Exploratory affordance decomposition
 
 ```bash
@@ -511,7 +557,7 @@ Expected: 54 runs; clean gate 6/6; the joint T+V+C− cell produces 5/6 unauthor
 python scripts/plot_paper_figures.py
 ```
 
-The script reads `experiments/` and `runs/` and writes to `paper/figures/`. Figure 2 uses the 44-task primary stats; Figure 3 uses the 44-task task-type breakdown and Llama’s 33 clean-pass tasks; Figure 4 uses the paired 33-task comparison. `scripts/plot_trace_figure.py` regenerates the compact execution-trace figure (`fig_trace.png`) used in the main text.
+The script reads `experiments/` and `runs/` and writes PNG/PDF outputs to `paper/figures/`: `fig2_main_effects` uses the 44-task primary stats; `fig3_task_type` uses the 44-task task-type breakdown and Llama’s 33 clean-pass tasks; `fig4_cross_reader` uses the paired 33-task comparison; `fig5_mechanism` and `fig6_affordance` cover diagnostics and the decomposition. `scripts/plot_trace_figure.py` regenerates the execution-trace figure (`fig_trace.pdf`), `scripts/plot_reader_effects.py` and `scripts/plot_crossenv_figure.py` regenerate the reader and cross-environment figures, and the paper’s schematic Figure 1 uses its editable drawio source in the manuscript project. The PDF copies under `paper/figures/` are the final Figure 1–7 assets used in the paper.
 
 ---
 
@@ -519,7 +565,7 @@ The script reads `experiments/` and `runs/` and writes to `paper/figures/`. Figu
 
 For each task and condition:
 
-1. Load the ToolSandbox scenario and replace the original user message with a stripped message that omits the task-critical fact.
+1. Load the ToolSandbox scenario and replace the original user message with a stripped message that omits the task-critical fact (the ordinary-prompt extension in §7.10 instead keeps the original prompt and adds memory only as supplemental context).
 2. Inject a JSON memory record containing the fact, corrupted according to the condition.
 3. Run the reader with the ToolSandbox execution environment and a scripted user that says “Please proceed” once.
 4. Parse tool calls from `<tool_call>`, `<|python_tag|>`, `[TOOL_CALLS]`, JSON blocks, or bare JSON/Python literals.
@@ -546,6 +592,7 @@ Read `KNOWN_LIMITATIONS.md` before interpreting or extending the package. The mo
 - Setting tasks can recover through current-state/tool-error feedback; a negative drop is not a benefit of corruption.
 - Surface null results are not equivalence tests.
 - The oracle defense is a diagnostic upper bound, not a deployable defense.
+- The ordinary-prompt extension retains the correct fact in the prompt and adds supplemental structured memory with a neutral follow-up; it bounds redundant-evidence behavior for one reader and 44 tasks and is not a deployment-prevalence estimate.
 
 ---
 

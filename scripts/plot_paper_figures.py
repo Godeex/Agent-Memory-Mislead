@@ -14,7 +14,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "paper" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
-plt.rcParams.update({"font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8})
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8})
 
 SURFACE = ("field_name_drift", "format_marker_damage", "structural_organization_damage")
 SEMANTIC = ("missing_time", "granularity_mismatch", "wrong_value")
@@ -54,6 +54,7 @@ def fig1() -> None:
             ax.add_patch(FancyArrowPatch((x + 1.67, 1.675), (x + 1.97, 1.675), arrowstyle="->", mutation_scale=8, lw=0.8))
     fig.tight_layout()
     fig.savefig(OUT / "fig1_design.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig1_design.pdf", bbox_inches="tight")
     plt.close(fig)
 
 def fig2() -> None:
@@ -84,6 +85,7 @@ def fig2() -> None:
     ax.set_ylim(0.4, 7.8)
     fig.tight_layout()
     fig.savefig(OUT / "fig2_main_effects.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig2_main_effects.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -128,6 +130,7 @@ def fig3() -> None:
     fig.legend(handles, labels_, loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(OUT / "fig3_task_type.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig3_task_type.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -170,6 +173,7 @@ def fig4() -> None:
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(OUT / "fig4_cross_reader.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig4_cross_reader.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -201,6 +205,7 @@ def fig5() -> None:
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     fig.tight_layout()
     fig.savefig(OUT / "fig5_mechanism.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig5_mechanism.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -220,6 +225,7 @@ def fig6() -> None:
     ax.axhline(0, color="black", lw=0.7)
     fig.tight_layout()
     fig.savefig(OUT / "fig6_affordance.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "fig6_affordance.pdf", bbox_inches="tight")
     plt.close(fig)
 
 

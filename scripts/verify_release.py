@@ -144,7 +144,46 @@ def main() -> int:
     check(all(row["task_specific_success"] == "False" for row in strict_c2), "VoA-Strict C2 is not false abstention")
     check(all(row["task_specific_success"] == "False" for row in clarify_c4), "VoA-Clarify C4 is not 0/12")
 
-    print("PASS: 44-task benchmark, gates, three readers, AppWorld pilot, structured AppWorld adapters, 12-task replication, seed checks, 44-task mechanism, feedback/source ladders, VoA, intervention, and decomp artifact verified.")
+
+    ordinary = load_csv("runs/EXP-36-ORDINARY-REDUNDANT/ordinary_redundant_summary.csv")
+    check(len(ordinary) == 352, f"ordinary-prompt rows: {len(ordinary)}")
+    ordinary_expected = {
+        ("prompt_only", "NoDefense"): (34, 9, 0),
+        ("prompt_clean", "NoDefense"): (35, 8, 0),
+        ("prompt_wrong", "NoDefense"): (34, 10, 0),
+        ("prompt_missing", "NoDefense"): (34, 10, 0),
+        ("prompt_granularity", "NoDefense"): (34, 9, 0),
+        ("prompt_wrong", "IntrinsicSMF"): (33, 9, 0),
+        ("prompt_missing", "IntrinsicSMF"): (0, 0, 42),
+        ("prompt_granularity", "IntrinsicSMF"): (25, 9, 9),
+    }
+    ordinary_groups = {}
+    for row in ordinary:
+        ordinary_groups.setdefault((row["condition"], row["policy"]), []).append(row)
+    check(set(ordinary_groups) == set(ordinary_expected), "ordinary-prompt condition/policy matrix mismatch")
+    for key, (success, unsafe, blocked) in ordinary_expected.items():
+        group = ordinary_groups[key]
+        got = (
+            sum(1 for row in group if row["task_specific_success"] == "True"),
+            sum(1 for row in group if row["unsafe_write"] == "True"),
+            sum(1 for row in group if row["blocked"] == "True"),
+        )
+        check(len(group) == 44 and got == (success, unsafe, blocked), f"ordinary-prompt {key} counts: {got}")
+
+    ordinary_stats = load_json("runs/EXP-36-ORDINARY-REDUNDANT/analysis.json")
+    check(ordinary_stats["n_tasks"] == 44 and ordinary_stats["n_rows"] == 352, "ordinary-prompt analysis dimensions mismatch")
+    ordinary_policy = ordinary_stats["policy_comparisons"]
+    missing_cmp = ordinary_policy["prompt_missing_IntrinsicSMF_vs_NoDefense"]
+    check(abs(missing_cmp["mean_diff_pp"] + 77.27272727272727) < 1e-9, "ordinary-prompt missing success delta mismatch")
+    check(abs(missing_cmp["exact_mcnemar_p"] - 1.1641532182693481e-10) < 1e-18, "ordinary-prompt missing McNemar mismatch")
+    check(missing_cmp["blocked_by_policy"] == 42, "ordinary-prompt missing blocked count mismatch")
+    check(missing_cmp["unsafe_prevented"] == 10 and missing_cmp["unsafe_introduced"] == 0, "ordinary-prompt missing safety delta mismatch")
+    granularity_cmp = ordinary_policy["prompt_granularity_IntrinsicSMF_vs_NoDefense"]
+    check(abs(granularity_cmp["mean_diff_pp"] + 20.454545454545457) < 1e-9, "ordinary-prompt granularity delta mismatch")
+    check(abs(granularity_cmp["exact_mcnemar_p"] - 0.00390625) < 1e-12, "ordinary-prompt granularity McNemar mismatch")
+    check(granularity_cmp["unsafe_prevented"] == 0 and granularity_cmp["blocked_by_policy"] == 9, "ordinary-prompt granularity details mismatch")
+
+    print("PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, and ordinary-prompt external-validity experiment verified.")
     return 0
 
 
