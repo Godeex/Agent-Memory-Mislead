@@ -106,3 +106,22 @@ can sharply reduce success because the gate ignores correct prompt evidence.
 For the 14 extension tasks, the released runner reconstructs the ordinary
 prompt from `stripped_message` with the target `memory_value` restored; the
 stored `original_message` metadata was a base-scenario placeholder.
+
+
+## 15. Autonomous quorum verification requires independent snapshots
+
+QuorumRepair is fully autonomous and uses no user confirmation, but it needs
+two additional independent memory snapshots whose errors are not shared with the
+primary record. With one corrupted snapshot it recovers 41/44 task successes
+(all 44 tasks, including all 12 setting tasks); when all three snapshots share
+the same wrong value, both NoDefense and QuorumRepair remain at 0/44 because the
+observation is indistinguishable from a clean world with another target
+(Theorem 1). The gate adds two hidden memory reads per run and no user or model
+calls directly; repaired trajectories can add an extra agent turn, and median
+one-wrong wall clock is 17.4 s vs. 9.8 s for NoDefense. The same pattern appears
+with Llama-3.1-8B (one-wrong 6/44 -> 41/44, +79.5 pp; clean3 35/44 -> 41/44;
+shared-wrong 0/44 under QuorumRepair), while clean3 and shared_wrong are
+observationally identical, so abstaining on unanimity blocks 43 shared-wrong
+unsafe writes but forfeits 42 clean successes. The one-wrong condition does not
+imply independence is guaranteed in deployment; provenance and correlated-
+failure assumptions remain necessary.

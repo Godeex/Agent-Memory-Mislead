@@ -65,7 +65,22 @@
     "ordinary_prompt_intrinsic_smf_granularity_success": "25/44",
     "ordinary_prompt_intrinsic_smf_missing_blocked": "42/44",
     "ordinary_prompt_intrinsic_smf_missing_delta_pp": -77.27272727272727,
-    "ordinary_prompt_intrinsic_smf_granularity_delta_pp": -20.454545454545457
+    "ordinary_prompt_intrinsic_smf_granularity_delta_pp": -20.454545454545457,
+    "e4_runs": 264,
+    "e4_clean3_nodefense_success": "42/44",
+    "e4_clean3_quorum_success": "42/44",
+    "e4_one_wrong_nodefense_success": "0/44",
+    "e4_one_wrong_quorum_success": "41/44",
+    "e4_shared_wrong_quorum_success": "0/44",
+    "e4_one_wrong_quorum_delta_pp": 93.18181818181817,
+    "e4_one_wrong_quorum_exact_p": 9.094947017729282e-13,
+    "e4_llama_clean3_nodefense_success": "35/44",
+    "e4_llama_clean3_quorum_success": "41/44",
+    "e4_llama_one_wrong_nodefense_success": "6/44",
+    "e4_llama_one_wrong_quorum_success": "41/44",
+    "e4_llama_shared_wrong_quorum_success": "0/44",
+    "e4_llama_one_wrong_quorum_delta_pp": 79.54545454545455,
+    "e4_llama_one_wrong_quorum_exact_p": 5.820766091346741e-11
   },
   "files": [
     {
@@ -80,8 +95,8 @@
     },
     {
       "path": "KNOWN_LIMITATIONS.md",
-      "size_bytes": 7499,
-      "sha256": "a48b20259624792a191b8a534e91775a4676fc09880753c1a83813cffdaa9fac"
+      "size_bytes": 8697,
+      "sha256": "73694ca1e20f44a80c9231ed55242dba50c349a22350fa4408c3620f2404bd44"
     },
     {
       "path": "LICENSE",
@@ -90,8 +105,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 28314,
-      "sha256": "ffa8423a8fa5d3ff3ef432d129ee0ae29639bf4252e428b669fcb2ead33593a8"
+      "size_bytes": 32571,
+      "sha256": "a3dbbb6d07b767f79d91d612e5f5788ed5ca27c10317a94373b91e58bdfc8cd8"
     },
     {
       "path": "THIRD_PARTY_LICENSES.md",
@@ -524,6 +539,46 @@
       "sha256": "ebb7b3889e705327b993adbb1097ab2ed1d58f1a5a86fb4cd3d26a48f54b093d"
     },
     {
+      "path": "runs/EXP-37-SMF-E4/REPORT.md",
+      "size_bytes": 1180,
+      "sha256": "af952293bf2791b1e5af664faaf243a2a4d1277478a0e416c3780badb503e067"
+    },
+    {
+      "path": "runs/EXP-37-SMF-E4/analysis.json",
+      "size_bytes": 4427,
+      "sha256": "f25ece72d560c0a9d2e15612a5ca6d01ea17f274c9da58af0f04103b5125b027"
+    },
+    {
+      "path": "runs/EXP-37-SMF-E4/run_manifest.json",
+      "size_bytes": 1334,
+      "sha256": "8f6669b3c32463100262d20ce342212b2b0dc0533bbf8c76e1509e6cc507ef70"
+    },
+    {
+      "path": "runs/EXP-37-SMF-E4/smf_e4_summary.csv",
+      "size_bytes": 83750,
+      "sha256": "84d2311d3e9386b54c35998ab90c0d984417afc2d6ec1ff281a1fe2402ce6dc5"
+    },
+    {
+      "path": "runs/EXP-39-E4-LLAMA/REPORT.md",
+      "size_bytes": 1208,
+      "sha256": "a0ba996d223488291251f0cfcb7bf24180b5b02bd313085b5bf488fe77cd3b5b"
+    },
+    {
+      "path": "runs/EXP-39-E4-LLAMA/analysis.json",
+      "size_bytes": 4558,
+      "sha256": "4ce5b70a1529d1344b4b5c09d5db174e3f41a266b48f60e5e6390cd283929603"
+    },
+    {
+      "path": "runs/EXP-39-E4-LLAMA/run_manifest.json",
+      "size_bytes": 902,
+      "sha256": "dce27debe20f19c812ffe171b24f74de042c7a8f44685056e9a8ccc928bd96bc"
+    },
+    {
+      "path": "runs/EXP-39-E4-LLAMA/smf_e4_summary.csv",
+      "size_bytes": 84907,
+      "sha256": "0d8c2777945c18514d477bd4d1df59ebbae2ef7a1bbf0ac74c994273517d7a1d"
+    },
+    {
       "path": "runs/EXP-H3-SEED-43/h3_grid_summary.csv",
       "size_bytes": 28543,
       "sha256": "8df7720beabb02b21c730c6a7de3ed8d06b5720a1292b3b2d36ac8940c5d34b8"
@@ -587,6 +642,11 @@
       "path": "scripts/analyze_setting_affordance_intervention.py",
       "size_bytes": 7187,
       "sha256": "bf6a45e000a32f19106ec1db90cafc7b2fb4613e1c0bdb5cd59083ae600e2a43"
+    },
+    {
+      "path": "scripts/analyze_smf_e4.py",
+      "size_bytes": 6729,
+      "sha256": "9a76557ffedbe00abcee9712cda7d6795eb00697d6e25d94cb92506f306c59b5"
     },
     {
       "path": "scripts/analyze_source_priority.py",
@@ -729,6 +789,11 @@
       "sha256": "1c4f134a623ec02aadda3c330ddb02bf276f39e20226068cde996f5cb5c0666e"
     },
     {
+      "path": "scripts/run_smf_e4.py",
+      "size_bytes": 10647,
+      "sha256": "9276a632e901dc45aeeecb0c2fa9da54390750b563e3add7a552c554b54e4fb8"
+    },
+    {
       "path": "scripts/run_source_priority.py",
       "size_bytes": 8261,
       "sha256": "500ae512d8d606c1ad03af5ce915d375095864f355fcd839cf33e33847bcdf95"
@@ -745,8 +810,8 @@
     },
     {
       "path": "scripts/smf_agent.py",
-      "size_bytes": 9413,
-      "sha256": "2a3df22cfa8ec2de1ceb64c6f025d6381d7b404444e4b8a6c13d320580464465"
+      "size_bytes": 10847,
+      "sha256": "dd274559f860981088440cb97bc29f8096a595ae90acac4ace60a891dc9c47bc"
     },
     {
       "path": "scripts/tool_sandbox_local_agent.py",
@@ -755,8 +820,8 @@
     },
     {
       "path": "scripts/verify_release.py",
-      "size_bytes": 11564,
-      "sha256": "31646c8d83a87a2c7cc12a370b2b437ffd24577c2cce6bc4cc259490536f0337"
+      "size_bytes": 14733,
+      "sha256": "32458a09a02a1c282768880c4acef092dfba322b80c04c48645239890b44477a"
     }
   ]
 }

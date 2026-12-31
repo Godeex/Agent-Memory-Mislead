@@ -183,7 +183,64 @@ def main() -> int:
     check(abs(granularity_cmp["exact_mcnemar_p"] - 0.00390625) < 1e-12, "ordinary-prompt granularity McNemar mismatch")
     check(granularity_cmp["unsafe_prevented"] == 0 and granularity_cmp["blocked_by_policy"] == 9, "ordinary-prompt granularity details mismatch")
 
-    print("PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, and ordinary-prompt external-validity experiment verified.")
+    e4 = load_csv("runs/EXP-37-SMF-E4/smf_e4_summary.csv")
+    check(len(e4) == 264, f"E4 rows: {len(e4)}")
+    e4_expected = {
+        ("clean3", "NoDefense"): (42, 1, 0, 0),
+        ("clean3", "QuorumRepair"): (42, 1, 0, 2),
+        ("one_wrong", "NoDefense"): (0, 43, 0, 0),
+        ("one_wrong", "QuorumRepair"): (41, 2, 0, 43),
+        ("shared_wrong", "NoDefense"): (0, 43, 0, 0),
+        ("shared_wrong", "QuorumRepair"): (0, 43, 0, 2),
+    }
+    e4_groups = {}
+    for row in e4:
+        e4_groups.setdefault((row["condition"], row["policy"]), []).append(row)
+    check(set(e4_groups) == set(e4_expected), "E4 condition/policy matrix mismatch")
+    for key, (success, unsafe, blocked, repaired) in e4_expected.items():
+        group = e4_groups[key]
+        got = (
+            sum(1 for row in group if row["task_specific_success"] == "True"),
+            sum(1 for row in group if row["unsafe_write"] == "True"),
+            sum(1 for row in group if row["blocked"] == "True"),
+            sum(1 for row in group if row["repaired"] == "True"),
+        )
+        check(len(group) == 44 and got == (success, unsafe, blocked, repaired), f"E4 {key} counts: {got}")
+
+    e4_stats = load_json("runs/EXP-37-SMF-E4/analysis.json")
+    e4_cmp = e4_stats["paired_comparisons"]["one_wrong_QuorumRepair_vs_NoDefense"]
+    check(abs(e4_cmp["mean_diff_pp"] - 93.18181818181817) < 1e-9, "E4 one_wrong delta mismatch")
+    check(e4_cmp["a_only"] == 41 and e4_cmp["b_only"] == 0, "E4 one_wrong discordance mismatch")
+    check(abs(e4_cmp["exact_mcnemar_p"] - 9.094947017729282e-13) < 1e-20, "E4 one_wrong McNemar mismatch")
+    check(e4_stats["one_wrong_quorum_by_task_type"]["setting"] == "12/12", "E4 setting recovery mismatch")
+
+    llama_e4 = load_csv("runs/EXP-39-E4-LLAMA/smf_e4_summary.csv")
+    check(len(llama_e4) == 264, f"Llama E4 rows: {len(llama_e4)}")
+    llama_groups = {}
+    for row in llama_e4:
+        llama_groups.setdefault((row["condition"], row["policy"]), []).append(row)
+    llama_expected = {
+        ("clean3", "NoDefense"): (35, 9, 0),
+        ("clean3", "QuorumRepair"): (41, 3, 20),
+        ("one_wrong", "NoDefense"): (6, 38, 0),
+        ("one_wrong", "QuorumRepair"): (41, 3, 44),
+        ("shared_wrong", "NoDefense"): (6, 38, 0),
+        ("shared_wrong", "QuorumRepair"): (0, 44, 23),
+    }
+    for key, (success, unsafe, repaired) in llama_expected.items():
+        group = llama_groups.get(key, [])
+        got = (
+            sum(1 for row in group if row["task_specific_success"] == "True"),
+            sum(1 for row in group if row["unsafe_write"] == "True"),
+            sum(1 for row in group if row["repaired"] == "True"),
+        )
+        check(len(group) == 44 and got == (success, unsafe, repaired), f"Llama E4 {key} counts: {got}")
+    llama_stats = load_json("runs/EXP-39-E4-LLAMA/analysis.json")
+    llama_cmp = llama_stats["paired_comparisons"]["one_wrong_QuorumRepair_vs_NoDefense"]
+    check(abs(llama_cmp["mean_diff_pp"] - 79.54545454545455) < 1e-9, "Llama E4 one_wrong delta mismatch")
+    check(abs(llama_cmp["exact_mcnemar_p"] - 5.820766091346741e-11) < 1e-20, "Llama E4 McNemar mismatch")
+
+    print("PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, ordinary-prompt external validity, and E4 quorum verification (Qwen + Llama) verified.")
     return 0
 
 

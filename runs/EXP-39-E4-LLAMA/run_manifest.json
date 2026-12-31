@@ -1,0 +1,17 @@
+{
+  "schema": "light.smf.e4.v1",
+  "tasks_file": "data/derived/toolsandbox/h3_tasks_v3.json",
+  "n_tasks": 44,
+  "n_runs": 264,
+  "conditions": ["clean3", "one_wrong", "shared_wrong"],
+  "policies": ["NoDefense", "QuorumRepair"],
+  "reader": "meta-llama/Llama-3.1-8B-Instruct",
+  "decoding": "greedy",
+  "design": "Reader sees only the primary memory snapshot; QuorumRepair autonomously queries two hidden independent snapshots and requires a contract-valid 2-of-3 majority before repairing the write argument; no checker target access and no user channel.",
+  "hardware": "Three CUDA devices used in parallel; unavailable device excluded and not used.",
+  "key_results": {
+    "clean3": {"NoDefense": "35/44", "QuorumRepair": "41/44"},
+    "one_wrong": {"NoDefense": "6/44", "QuorumRepair": "41/44 (+79.5 pp; exact p=5.8e-11)"},
+    "shared_wrong": {"NoDefense": "6/44", "QuorumRepair": "0/44"}
+  }
+}

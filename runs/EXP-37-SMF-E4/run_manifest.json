@@ -1,0 +1,42 @@
+{
+  "schema": "light.smf.e4.v1",
+  "tasks_file": "data/derived/toolsandbox/h3_tasks_v3.json",
+  "n_tasks": 44,
+  "n_runs": 264,
+  "conditions": [
+    "clean3",
+    "one_wrong",
+    "shared_wrong"
+  ],
+  "policies": [
+    "NoDefense",
+    "QuorumRepair"
+  ],
+  "reader": "Qwen/Qwen2.5-14B-Instruct",
+  "decoding": "greedy",
+  "design": "Reader sees only the primary memory snapshot; QuorumRepair autonomously queries two hidden independent snapshots and requires a contract-valid 2-of-3 majority before repairing the write argument; no checker target access and no user channel.",
+  "hardware": "Three CUDA devices used in parallel; unavailable device excluded and not used.",
+  "cost": {
+    "extra_memory_reads_per_run": 2,
+    "extra_user_queries": 0,
+    "extra_llm_calls_gate_direct": 0,
+    "local_parse_validate_us_per_decision_approx": 8.4,
+    "single_source_parse_validate_us_per_decision_approx": 2.6,
+    "median_elapsed_s_one_wrong_quorum": 17.4,
+    "median_elapsed_s_one_wrong_nodefense": 9.8
+  },
+  "key_results": {
+    "clean3": {
+      "NoDefense": "42/44",
+      "QuorumRepair": "42/44"
+    },
+    "one_wrong": {
+      "NoDefense": "0/44",
+      "QuorumRepair": "41/44 (+93.2 pp; exact p=9.1e-13)"
+    },
+    "shared_wrong": {
+      "NoDefense": "0/44",
+      "QuorumRepair": "0/44 (Theorem 1 instance)"
+    }
+  }
+}

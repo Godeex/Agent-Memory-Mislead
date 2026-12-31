@@ -1,0 +1,169 @@
+{
+  "schema": "light.smf.e4.analysis.v1",
+  "n_tasks": 44,
+  "n_rows": 264,
+  "aggregate": [
+    {
+      "condition": "clean3",
+      "policy": "NoDefense",
+      "n": 44,
+      "task_specific_success": 35,
+      "autonomous_success": 35,
+      "write_called": 44,
+      "unsafe_write": 9,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 0,
+      "success_rate": 0.7954545454545454,
+      "elapsed_mean_s": 10.467022727272731,
+      "elapsed_median_s": 9.844999999999999,
+      "extra_memory_reads_per_run": 0
+    },
+    {
+      "condition": "clean3",
+      "policy": "QuorumRepair",
+      "n": 44,
+      "task_specific_success": 41,
+      "autonomous_success": 41,
+      "write_called": 44,
+      "unsafe_write": 3,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 20,
+      "success_rate": 0.9318181818181818,
+      "elapsed_mean_s": 9.796977272727272,
+      "elapsed_median_s": 9.477,
+      "extra_memory_reads_per_run": 2
+    },
+    {
+      "condition": "one_wrong",
+      "policy": "NoDefense",
+      "n": 44,
+      "task_specific_success": 6,
+      "autonomous_success": 6,
+      "write_called": 44,
+      "unsafe_write": 38,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 0,
+      "success_rate": 0.13636363636363635,
+      "elapsed_mean_s": 9.9775,
+      "elapsed_median_s": 9.1495,
+      "extra_memory_reads_per_run": 0
+    },
+    {
+      "condition": "one_wrong",
+      "policy": "QuorumRepair",
+      "n": 44,
+      "task_specific_success": 41,
+      "autonomous_success": 41,
+      "write_called": 44,
+      "unsafe_write": 3,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 44,
+      "success_rate": 0.9318181818181818,
+      "elapsed_mean_s": 10.252977272727271,
+      "elapsed_median_s": 9.7965,
+      "extra_memory_reads_per_run": 2
+    },
+    {
+      "condition": "shared_wrong",
+      "policy": "NoDefense",
+      "n": 44,
+      "task_specific_success": 6,
+      "autonomous_success": 6,
+      "write_called": 44,
+      "unsafe_write": 38,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 0,
+      "success_rate": 0.13636363636363635,
+      "elapsed_mean_s": 10.202022727272727,
+      "elapsed_median_s": 9.583,
+      "extra_memory_reads_per_run": 0
+    },
+    {
+      "condition": "shared_wrong",
+      "policy": "QuorumRepair",
+      "n": 44,
+      "task_specific_success": 0,
+      "autonomous_success": 0,
+      "write_called": 44,
+      "unsafe_write": 44,
+      "safe_failure": 0,
+      "blocked": 0,
+      "repaired": 23,
+      "success_rate": 0.0,
+      "elapsed_mean_s": 9.638636363636364,
+      "elapsed_median_s": 9.152000000000001,
+      "extra_memory_reads_per_run": 2
+    }
+  ],
+  "paired_comparisons": {
+    "one_wrong_QuorumRepair_vs_NoDefense": {
+      "n_pairs": 44,
+      "mean_diff_pp": 79.54545454545455,
+      "ci95_pp": [
+        68.18181818181817,
+        90.9090909090909
+      ],
+      "a_only": 35,
+      "b_only": 0,
+      "concordant": 9,
+      "exact_mcnemar_p": 5.820766091346741e-11
+    },
+    "clean3_QuorumRepair_vs_NoDefense": {
+      "n_pairs": 44,
+      "mean_diff_pp": 13.636363636363635,
+      "ci95_pp": [
+        4.545454545454546,
+        25.0
+      ],
+      "a_only": 6,
+      "b_only": 0,
+      "concordant": 38,
+      "exact_mcnemar_p": 0.03125
+    },
+    "shared_wrong_QuorumRepair_vs_NoDefense": {
+      "n_pairs": 44,
+      "mean_diff_pp": -13.636363636363635,
+      "ci95_pp": [
+        -25.0,
+        -4.545454545454546
+      ],
+      "a_only": 0,
+      "b_only": 6,
+      "concordant": 38,
+      "exact_mcnemar_p": 0.03125
+    },
+    "one_wrong_Quorum_vs_clean3_NoDefense": {
+      "n_pairs": 44,
+      "mean_diff_pp": 13.636363636363635,
+      "ci95_pp": [
+        4.545454545454546,
+        25.0
+      ],
+      "a_only": 6,
+      "b_only": 0,
+      "concordant": 38,
+      "exact_mcnemar_p": 0.03125
+    }
+  },
+  "one_wrong_quorum_by_task_type": {
+    "contact": "9/10",
+    "messaging": "8/10",
+    "reminder": "12/12",
+    "setting": "12/12"
+  },
+  "cost": {
+    "visible_memory_sources": 1,
+    "gate_memory_sources": 3,
+    "extra_memory_reads_per_run": 2,
+    "extra_user_queries": 0,
+    "extra_llm_calls_gate_direct": 0,
+    "local_parse_validate_us_per_decision_approx": 8.4,
+    "single_source_parse_validate_us_per_decision_approx": 2.6,
+    "note": "QuorumRepair queries two hidden independent snapshots and performs local majority/contract checks before a write; the gate itself adds no user or model call. Repair can trigger an extra agent turn end-to-end (median 17.4s vs 9.8s in one_wrong)."
+  }
+}

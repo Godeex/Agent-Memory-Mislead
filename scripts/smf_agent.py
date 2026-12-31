@@ -77,10 +77,7 @@ def arg_key(task: dict[str, Any]) -> str:
     if task["task_type"] == "messaging":
         return "content"
     if task["task_type"] == "setting":
-        target = task.get("target")
-        if isinstance(target, dict) and "field" in target:
-            return str(target["field"])
-        return str(task.get("field", ""))
+        return "on"
     return "value"
 
 
@@ -127,6 +124,37 @@ class SMFAgent(LocalQwenAgent):
                 self.state["blocked"] = True
                 self.state["block_reason"] = "missing_or_contract_invalid"
                 return False, "missing_or_contract_invalid"
+            return True, ""
+        if self.policy == "QuorumRepair":
+            valid = [value for value in self.sources if contract_valid(self.task, value)]
+            if len(valid) < 2:
+                self.state["blocked"] = True
+                self.state["block_reason"] = "no_valid_quorum"
+                return False, "no_valid_quorum"
+            counts: dict[str, list[Any]] = {}
+            for value in valid:
+                key = repr(value)
+                counts.setdefault(key, []).append(value)
+            winner_key = max(counts, key=lambda key: len(counts[key]))
+            winner_count = len(counts[winner_key])
+            if winner_count * 2 <= len(self.sources):
+                self.state["blocked"] = True
+                self.state["block_reason"] = "no_quorum"
+                return False, "no_quorum"
+            chosen = counts[winner_key][0]
+            if self.task.get("task_type") == "setting":
+                chosen = chosen if isinstance(chosen, bool) else str(chosen).strip().lower() in {"true", "1"}
+            elif self.task["memory_attribute"] == "reminder_timestamp":
+                chosen = float(chosen)
+            else:
+                chosen = str(chosen)
+            if self._arg_key in arguments and arguments[self._arg_key] != chosen:
+                before = arguments[self._arg_key]
+                arguments[self._arg_key] = chosen
+                self.state["repaired"] = True
+                self.state["repair_from"] = before
+                self.state["repair_to"] = chosen
+                self.state["quorum"] = winner_count
             return True, ""
         if len(self.sources) < 2:
             return True, ""

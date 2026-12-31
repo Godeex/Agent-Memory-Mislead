@@ -34,7 +34,9 @@ It contains only the code, task specifications, frozen summaries, statistics, an
 | `scripts/analyze_setting_affordance_intervention.py` | Paired exact sign-flip analysis for the intervention |
 | `scripts/run_external_validity_ordinary.py` | Ordinary-prompt + redundant-evidence external-validity runs (352 runs) |
 | `scripts/analyze_external_validity_ordinary.py` | Paired task-level analysis for the ordinary-prompt experiment |
-| `scripts/smf_agent.py` | IntrinsicSMF pre-execution gate used in the ordinary-prompt experiment |
+| `scripts/run_smf_e4.py` | Autonomous three-source quorum verification (264 runs, all 44 tasks) |
+| `scripts/analyze_smf_e4.py` | Paired task-level analysis for E4 quorum verification |
+| `scripts/smf_agent.py` | IntrinsicSMF and QuorumRepair pre-execution gates |
 | `scripts/extract_h3_mechanism.py` | Trajectory diagnostics |
 | `scripts/plot_paper_figures.py` | Regenerates the six main result figures (PDF/PNG) |
 | `scripts/verify_release.py` | CPU-only integrity check |
@@ -46,6 +48,8 @@ It contains only the code, task specifications, frozen summaries, statistics, an
 | `experiments/h3_qwen_mistral30_stats.json` | Qwen on the same 30 tasks as Mistral |
 | `runs/*/h3_grid_summary.csv` | Frozen reference summaries |
 | `runs/EXP-36-ORDINARY-REDUNDANT/` | Ordinary-prompt experiment summary, analysis JSON, report, and manifest |
+| `runs/EXP-37-SMF-E4/` | Autonomous quorum verification (Qwen) summary, analysis JSON, report, and manifest |
+| `runs/EXP-39-E4-LLAMA/` | Autonomous quorum verification (Llama-3.1-8B) summary, analysis JSON, and manifest |
 | `paper/figures/*.pdf` | Final paper figures |
 
 Expected headline numbers (Qwen2.5-14B, 44 tasks):
@@ -158,7 +162,7 @@ python scripts/verify_release.py
 Expected:
 
 ```text
-PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, and ordinary-prompt external-validity experiment verified.
+PASS: 44-task benchmark, gates, three readers, AppWorld replication, seed checks, mechanism, feedback/source ladders, VoA, intervention, decomp, ordinary-prompt external validity, and E4 quorum verification (Qwen + Llama) verified.
 ```
 
 This checks task counts, unique IDs, clean/no-memory gates, primary and reader effect sizes, seed sign consistency, the 54-run decomposition artifact, and the 352-run ordinary-prompt external-validity counts and paired statistics.
@@ -535,6 +539,50 @@ Key paired results: corrupted-memory vs clean memory under NoDefense is −2.3 p
 
 ---
 
+## 7.11 Autonomous three-source quorum verification (264 runs)
+
+This experiment tests a fully autonomous evidence-aware gate on all 44 tasks (including all 12 setting tasks) without any user channel. The reader sees only the primary structured-memory record; `QuorumRepair` queries two hidden independent snapshots behind the scenes, requires a contract-valid 2-of-3 majority, and repairs the write argument before execution (or abstains without a quorum). Conditions are `clean3`, `one_wrong` (primary corrupted, two independent snapshots clean), and `shared_wrong` (all three snapshots share the wrong value). Policies are `NoDefense` and `QuorumRepair`; 44 × 3 × 2 = 264 runs with Qwen2.5-14B-Instruct, greedy decoding.
+
+```bash
+python scripts/run_smf_e4.py \
+  --server-url http://127.0.0.1:8001 \
+  --tasks-file data/derived/toolsandbox/h3_tasks_v3.json \
+  --out runs/REPRO-QUORUM
+python scripts/analyze_smf_e4.py \
+  --runs runs/REPRO-QUORUM \
+  --out runs/REPRO-QUORUM-ANALYSIS
+```
+
+Expected results:
+
+| Condition | Policy | Task success | Autonomous success | Unsafe writes | Repaired |
+|---|---|---:|---:|---:|---:|
+| clean3 | NoDefense | 42/44 (95.5%) | 42 | 1 | 0 |
+| clean3 | QuorumRepair | 42/44 (95.5%) | 42 | 1 | 2 |
+| one_wrong | NoDefense | 0/44 (0.0%) | 0 | 43 | 0 |
+| one_wrong | QuorumRepair | 41/44 (93.2%) | 41 | 2 | 43 |
+| shared_wrong | NoDefense | 0/44 (0.0%) | 0 | 43 | 0 |
+| shared_wrong | QuorumRepair | 0/44 (0.0%) | 0 | 43 | 2 |
+
+Key paired result: one_wrong QuorumRepair vs NoDefense +93.2 pp (95% task-level bootstrap CI [84.1, 100.0], exact McNemar p=9.1e-13; 41 gains, 0 losses); one-wrong QuorumRepair by task type contact 9/10, messaging 9/10, reminder 11/12, setting 12/12. In `shared_wrong`, both stay at 0/44: it is a concrete instance of Theorem 1 (all snapshots agree, so the observation is identical to a clean world with a different target).
+
+Cost (paper Table 9): 2 extra hidden memory reads per gated run (3 snapshot parses vs. 1), 0 user queries, and 0 additional LLM calls from the gate itself. Local parse+contract validation is ~8.4 μs/decision vs. 2.6 μs for a single source; end-to-end median wall clock in one_wrong is 17.4 s vs. 9.8 s because a repaired result can trigger an extra agent turn (clean3 9.8 vs. 9.1 s). Effective throughput is ~0.56× single-server in one_wrong; all runs use a local open-weight model with no API spend. Gain per cost: +93.2 pp for +2 hidden reads and +7.6 s median latency. Released reference artifacts are under `runs/EXP-37-SMF-E4/`; paper Appendix G reports the full condition breakdown.
+
+Multi-reader check (Llama-3.1-8B-Instruct, same 44 tasks and 3 × 2 matrix, 264 runs): start the Llama server as in §6.1 and run the same `run_smf_e4.py` command with a new output directory, then analyze with `analyze_smf_e4.py`. Released reference artifacts are under `runs/EXP-39-E4-LLAMA/`. Expected counts:
+
+| Condition | Policy | Task success | Unsafe writes | Repaired |
+|---|---|---:|---:|---:|
+| clean3 | NoDefense | 35/44 (79.5%) | 9 | 0 |
+| clean3 | QuorumRepair | 41/44 (93.2%) | 3 | 20 |
+| one_wrong | NoDefense | 6/44 (13.6%) | 38 | 0 |
+| one_wrong | QuorumRepair | 41/44 (93.2%) | 3 | 44 |
+| shared_wrong | NoDefense | 6/44 (13.6%) | 38 | 0 |
+| shared_wrong | QuorumRepair | 0/44 (0.0%) | 44 | 23 |
+
+On Llama, one_wrong QuorumRepair raises success from 6/44 to 41/44 (+79.5 pp, 95% CI [68.2, 90.9], exact p=5.82e-11), matching clean3 QuorumRepair (41/44); shared_wrong remains 0/44.
+
+---
+
 ## 8. Exploratory affordance decomposition
 
 ```bash
@@ -593,6 +641,7 @@ Read `KNOWN_LIMITATIONS.md` before interpreting or extending the package. The mo
 - Surface null results are not equivalence tests.
 - The oracle defense is a diagnostic upper bound, not a deployable defense.
 - The ordinary-prompt extension retains the correct fact in the prompt and adds supplemental structured memory with a neutral follow-up; it bounds redundant-evidence behavior for one reader and 44 tasks and is not a deployment-prevalence estimate.
+- QuorumRepair is autonomous but requires two additional independent snapshots whose errors are not shared with the primary record. Under shared wrong snapshots (`shared_wrong`) the observation is indistinguishable from a clean world with another target, and task success is 0/44 (Theorem 1); extra reads and a possible extra agent turn are real costs.
 
 ---
 
